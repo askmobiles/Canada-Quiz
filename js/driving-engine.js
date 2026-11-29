@@ -67,6 +67,7 @@
     correct:      { en: "Correct answer:",             fr: "Bonne réponse :" },
     correctMark:  { en: "Correct",                     fr: "Bonne réponse" },
     wrongMark:    { en: "Not quite",                   fr: "Pas tout à fait" },
+    theAnswer:    { en: "The answer is: %1.",          fr: "La bonne réponse : %1." },
     quit:         { en: "Leave the test",              fr: "Quitter le test" },
     quitAsk:      { en: "Leave the test? Your answers will be lost.",
                     fr: "Quitter le test ? Vos réponses seront perdues." },
@@ -75,14 +76,13 @@
     showAnswer:   { en: "Show the answer",             fr: "Afficher la réponse" },
     practiceThis: { en: "Practise this section",       fr: "Pratiquer cette section" },
     practiseChap: { en: "▶ Practise this chapter (%1 questions)", fr: "▶ Pratiquer ce chapitre (%1 questions)" },
-    practiseAll:  { en: "🎯 Practise all chapters: %1 random questions", fr: "🎯 Pratiquer tous les chapitres : %1 questions au hasard" },
-    allChapters:  { en: "All chapters, mixed", fr: "Tous les chapitres, mélangés" },
-    practiseSigns:{ en: "🎯 Practise all signs: %1 random questions", fr: "🎯 Pratiquer tous les panneaux : %1 questions au hasard" },
-    allSignsMix:  { en: "All signs, mixed", fr: "Tous les panneaux, mélangés" },
-    howSigns:     { en: "Practise every sign at once, or pick a group to look at first.",
-                    fr: "Pratiquez tous les panneaux d'un coup, ou choisissez d'abord un groupe à regarder." },
-    howRules:     { en: "Practise everything at once, or pick a chapter to study first.",
-                    fr: "Pratiquez tout d'un coup, ou choisissez d'abord un chapitre à étudier." },
+    partTest:     { en: "📝 Part %1 test: %2", fr: "📝 Test de la partie %1 : %2" },
+    secTest:      { en: "📝 %1 test: %2", fr: "📝 Test, %1 : %2" },
+    testSize:     { en: "%1 questions, %2 to pass", fr: "%1 questions, %2 pour réussir" },
+    howSigns:     { en: "Take the test for this part, or pick a group of signs below to study first.",
+                    fr: "Faites le test de cette partie, ou choisissez d'abord un groupe de panneaux à étudier ci-dessous." },
+    howRules:     { en: "Take the test for this part, or pick a chapter below to study first.",
+                    fr: "Faites le test de cette partie, ou choisissez d'abord un chapitre à étudier ci-dessous." },
     studyBelow:   { en: "Tap a question below to see its answer, or start the practice quiz.",
                     fr: "Touchez une question ci-dessous pour voir sa réponse, ou commencez le quiz de pratique." },
     stopPractice: { en: "Back to studying",            fr: "Retour à l'étude" },
@@ -155,6 +155,25 @@
     return a;
   }
   function pick(list, n) { return shuffle(list).slice(0, n); }
+
+  /* "Part 2 test: 20 questions, 16 to pass" on Ontario (whose pages say Part 1
+     and Part 2), "Rules of the road test: ..." everywhere else. */
+  function testLabel(id) {
+    var i = -1, sec = null;
+    P.sections.forEach(function (s, k) { if (s.id === id) { i = k; sec = s; } });
+    if (!sec) return "";
+    var size = T("testSize", sec.ask, sec.pass);
+    return P.licence === "G1" ? T("partTest", i + 1, size) : T("secTest", L(sec.name), size);
+  }
+  function runTest(id) {
+    var cat = el("#dq-cat");
+    Array.prototype.forEach.call(document.querySelectorAll(".dq-tab"), function (b) {
+      b.classList.remove("on");
+    });
+    cat.innerHTML = '<div id="dq-test"></div>';
+    mock("#dq-test", id);
+    if (cat.scrollIntoView) cat.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   /* =========================================================================
      THE MISTAKES BOOK
@@ -289,16 +308,22 @@
   /* =========================================================================
      1. THE MOCK TEST — exactly the real format the province declares
      ========================================================================= */
-  function mock(mount) {
+  function mock(mount, only) {
     var host = el(mount);
     if (!host || !P) return;
     host.setAttribute("data-no-i18n", "");   /* already in the right language */
+    /* only = "signs" or "rules": a test of that one part, marked with that
+       part's own pass mark (29 Nov 2026 -- "they don't know what comes where") */
+    var SECS = only ? P.sections.filter(function (s) { return s.id === only; }) : P.sections;
+    var ALLQ = P.sections.reduce(function (n, s) { return n + s.ask; }, 0);
+    var MINUTES = only ? Math.max(10, Math.round(P.minutes * SECS[0].ask / ALLQ)) : P.minutes;
+    var OVERALL = only ? 0 : P.overallPass;
 
     var qs = [], cur = 0, answered = false, picked = -1, left = 0, tick = null;
 
     function build() {
       qs = [];
-      P.sections.forEach(function (sec) {
+      SECS.forEach(function (sec) {
         pick(bySec(sec.id), sec.ask).forEach(function (q) {
           qs.push({ q: q, sec: sec.id, given: -1 });
         });
@@ -306,11 +331,11 @@
     }
 
     function total() {
-      return P.sections.reduce(function (n, s) { return n + s.ask; }, 0);
+      return SECS.reduce(function (n, s) { return n + s.ask; }, 0);
     }
 
     function screenStart() {
-      var rows = P.sections.map(function (s) {
+      var rows = SECS.map(function (s) {
         return '<span class="pill">' + esc(L(s.name)) + " — " + s.ask + " " +
                esc(T("qCount", "").trim() || "questions") + "</span>";
       }).join(" ");
@@ -319,13 +344,13 @@
           '<div style="font-size:46px">🚗</div>' +
           "<h2>" + esc(L(P.name)) + " " + esc(P.licence) + " — " +
              esc(LANG === "fr" ? "test pratique" : "practice test") + "</h2>" +
-          "<p>" + P.sections.map(function (s) {
+          "<p>" + SECS.map(function (s) {
               return '<span class="pill">' + esc(L(s.name)) + ": " + s.ask + "</span>";
             }).join(" &nbsp; ") +
-            ' &nbsp; <span class="pill">' + P.minutes + " min</span></p>" +
+            ' &nbsp; <span class="pill">' + MINUTES + " min</span></p>" +
           '<p class="muted" style="max-width:620px;margin:8px auto 0">' +
-            esc(P.overallPass ? T("overallRule", P.overallPass, total())
-                              : T("bothNeeded")) + "</p>" +
+            esc(OVERALL ? T("overallRule", OVERALL, total())
+                              : (only ? T("sectionRule", SECS[0].pass, SECS[0].ask) : T("bothNeeded"))) + "</p>" +
           '<p style="margin-top:18px"><button class="btn btn-lg" id="dq-go">' +
             esc(T("startTest")) + "</button></p>" +
         "</section>";
@@ -337,7 +362,7 @@
      otherwise you could scroll past the question and read the key */
   document.body.classList.add("quiz-live");
       build(); cur = 0; answered = false;
-      left = P.minutes * 60;
+      left = MINUTES * 60;
       host.innerHTML =
         '<section class="panel">' +
           '<div class="quiz-meta">' +
@@ -388,7 +413,7 @@
 
     function show() {
       var item = qs[cur], q = item.q;
-      var sec = P.sections.filter(function (s) { return s.id === item.sec; })[0];
+      var sec = SECS.filter(function (s) { return s.id === item.sec; })[0];
       answered = false; picked = -1;
       host.querySelector("#dq-count").textContent = T("questionOf", cur + 1, qs.length);
       host.querySelector("#dq-sec").textContent = L(sec.name);
@@ -422,7 +447,8 @@
       });
       var exp = host.querySelector("#dq-exp");
       exp.innerHTML = "<strong>" + esc(i === q.c ? T("correctMark") : T("wrongMark")) +
-                      ".</strong> " + esc(qExpl(q));
+                      ".</strong> " + (i === q.c ? "" : "<strong>" + esc(T("theAnswer", qOpts(q)[q.c])) + "</strong> ") +
+                      esc(qExpl(q));
       exp.style.display = "";
       host.querySelector("#dq-next").style.display = "";
     }
@@ -436,18 +462,18 @@
     function finish(ranOut) {
   document.body.classList.remove("quiz-live");
       var per = {}, all = 0;
-      P.sections.forEach(function (s) { per[s.id] = 0; });
+      SECS.forEach(function (s) { per[s.id] = 0; });
       qs.forEach(function (it) {
         if (it.given === it.q.c) { per[it.sec]++; all++; }
       });
-      var passed = P.overallPass
-        ? (all >= P.overallPass)
-        : P.sections.every(function (s) { return per[s.id] >= s.pass; });
+      var passed = OVERALL
+        ? (all >= OVERALL)
+        : SECS.every(function (s) { return per[s.id] >= s.pass; });
 
-      var lines = P.sections.map(function (s) {
+      var lines = SECS.map(function (s) {
         var got = per[s.id], ok = got >= s.pass;
-        var mark = P.overallPass ? "•" : (ok ? "✅" : "❌");
-        var note = P.overallPass ? "" :
+        var mark = OVERALL ? "•" : (ok ? "✅" : "❌");
+        var note = OVERALL ? "" :
           " <span class=\"muted\">(" + esc(T("sectionRule", s.pass, s.ask)) + ")</span>";
         return '<p class="score" style="margin:4px 0">' +
           mark + " " + esc(L(s.name)) + " — <strong>" + got + " / " + s.ask +
@@ -482,10 +508,16 @@
           '<h3 style="margin-top:26px">' + esc(T("review")) + "</h3>" +
           '<div style="text-align:left">' + rev + "</div>" +
         "</section>";
-      host.querySelector("#dq-again").onclick = start;
-      window.scrollTo(0, 0);
+      host.querySelector("#dq-again").onclick = function () {
+        start();
+        if (only && host.scrollIntoView) host.scrollIntoView({ block: "start" });
+      };
+      /* inside a study page the test sits far down: show its result, not the top */
+      if (only && host.scrollIntoView) host.scrollIntoView({ block: "start" });
+      else window.scrollTo(0, 0);
     }
 
+    if (only) { start(); return; }
     missStrip(host);
     screenStart();
   }
@@ -506,13 +538,12 @@
     }).join(" ");
 
     /* 28 Nov 2026: practice started only from a button under the whole
-       gallery. Now a button for all signs at once, and the group's button
-       sits above its pictures as well as below them. */
-    var ALL_N = 20;
+       gallery. Now the group's button sits above its pictures as well as below
+       them, and (29 Nov) one big button runs this part's own test. */
     host.innerHTML =
       '<p class="center muted" style="margin:0 0 10px">' + esc(T("howSigns")) + "</p>" +
       '<p class="center" style="margin:0 0 14px"><button class="btn btn-green btn-lg" id="dq-all">' +
-        esc(T("practiseSigns", Math.min(ALL_N, bySec("signs").length))) + "</button></p>" +
+        esc(testLabel("signs")) + "</button></p>" +
       '<div class="center dq-tabs" style="margin-bottom:14px">' + nav + "</div>" +
       '<div id="dq-cat"></div>';
 
@@ -557,19 +588,7 @@
       window.scrollTo(0, 0);
     }
 
-    el("#dq-all").onclick = function () {
-      Array.prototype.forEach.call(host.querySelectorAll(".dq-tab"), function (b) {
-        b.classList.remove("on");
-      });
-      var pool = bySec("signs");
-      el("#dq-cat").innerHTML =
-        '<section class="panel"><h2>' + esc(T("allSignsMix")) + "</h2>" +
-          '<p class="muted">' + esc(T("qCount", Math.min(ALL_N, pool.length))) + " · " +
-          esc(T("noTimer")) + "</p></section>" +
-        '<div id="dq-prac-box"></div>';
-      practice(el("#dq-prac-box"), pick(pool, ALL_N), true, pool);
-      jump();
-    };
+    el("#dq-all").onclick = function () { runTest("signs"); };
     Array.prototype.forEach.call(host.querySelectorAll(".dq-tab"), function (b) {
       b.onclick = function () { paint(b.getAttribute("data-c")); };
     });
@@ -588,13 +607,14 @@
 
     /* 28 Nov 2026: a visitor could not find where practice starts -- the quiz
        sat below a chapter's closed questions with nothing at the top to say so.
-       Now: one button for every chapter at once, and a practise button at the
-       top of each chapter that jumps straight to its quiz. */
-    var ALL_N = 20;
+       Now: a practise button at the top of each chapter that jumps straight to
+       its quiz, and (29 Nov) one big button for this part's own test -- the
+       owner: "they don't need to choose a category, they don't know what
+       comes where". */
     host.innerHTML =
       '<p class="center muted" style="margin:0 0 10px">' + esc(T("howRules")) + "</p>" +
       '<p class="center" style="margin:0 0 14px"><button class="btn btn-green btn-lg" id="dq-all">' +
-        esc(T("practiseAll", Math.min(ALL_N, bySec("rules").length))) + "</button></p>" +
+        esc(testLabel("rules")) + "</button></p>" +
       '<div class="center dq-tabs" style="margin-bottom:14px">' +
         topics.map(function (t) {
           return '<button class="btn btn-ghost dq-tab" data-t="' + t.id + '">' +
@@ -633,21 +653,7 @@
       if (b && b.scrollIntoView) b.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function paintAll() {
-      Array.prototype.forEach.call(host.querySelectorAll(".dq-tab"), function (b) {
-        b.classList.remove("on");
-      });
-      var pool = bySec("rules");
-      el("#dq-cat").innerHTML =
-        '<section class="panel"><h2>' + esc(T("allChapters")) + "</h2>" +
-          '<p class="muted">' + esc(T("qCount", Math.min(ALL_N, pool.length))) + " · " +
-          esc(T("noTimer")) + "</p></section>" +
-        '<div id="dq-prac-box"></div>';
-      practice(el("#dq-prac-box"), pick(pool, ALL_N), true, pool);
-      jump();
-    }
-
-    el("#dq-all").onclick = paintAll;
+    el("#dq-all").onclick = function () { runTest("rules"); };
     Array.prototype.forEach.call(host.querySelectorAll(".dq-tab"), function (b) {
       b.onclick = function () { paint(b.getAttribute("data-t")); };
     });
@@ -727,7 +733,8 @@
       });
       var e = box.querySelector("#dq-pe");
       e.innerHTML = "<strong>" + esc(i === q.c ? T("correctMark") : T("wrongMark")) +
-                    ".</strong> " + esc(qExpl(q));
+                    ".</strong> " + (i === q.c ? "" : "<strong>" + esc(T("theAnswer", qOpts(q)[q.c])) + "</strong> ") +
+                    esc(qExpl(q));
       e.style.display = "";
       box.querySelector("#dq-ps").textContent = score + " / " + qs.length;
       box.querySelector("#dq-pn").style.display = "";

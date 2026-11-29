@@ -1582,3 +1582,31 @@ h2[id],h3[id]{scroll-margin-top:84px}
 @media (max-width:560px){.hero p:has(>.pill){display:none}.panel:has(>#drive-quick)>p.muted{display:none}}
 /* An ad box with no ad in it showed an empty dashed frame labelled "Advertisement" on 154 pages - a placeholder to a reviewer. It stays hidden until a real ad (<ins>) is placed inside (26 Nov 2026) */
 .ad-slot:not(:has(ins)){display:none!important}
+/* Phones, 29 Nov 2026 -- "easy for young kids and second-language readers":
+   the first screen shows the page's choices, not a picture and a paragraph.
+   Home (every screen size): the five "What are you here for?" choices come
+   straight after the title; on a phone the picture moves below. Citizenship and kids: the row of labels repeats the
+   sentence above it, so it is hidden on a phone and the Start button rises. */
+.hero-split .hero-copy{display:flex;flex-direction:column}
+.hero-split .hero-copy>h1{order:1}
+.hero-split .hero-copy>.home-pick{order:2;margin-bottom:14px}
+.hero-split .hero-copy>.hero-cta{order:3}
+.hero-split .hero-copy>p:not(.hero-cta){order:4}
+.hero-split .hero-copy>.hero-badges{order:5}
+@media (max-width:560px){
+  .hero-split .hero-art{order:2}
+  .hero-split .hero-art img{max-width:240px}
+  #start-screen>p:has(>.pill),.kid-top>p:has(>.pill){display:none}
+  #start-screen>div[style*="font-size:46px"]{font-size:30px!important}
+}
+/* Answers look like a test paper (29 Nov 2026, owner's example from the Learn
+   site): every answer gets a letter A, B, C, D in a circle, so a child or a
+   second-language reader can say "it's B" and read-aloud can name it. After
+   answering, the right one turns green with a tick and a wrong pick turns red. */
+.options{counter-reset:opt}
+.options>.option{counter-increment:opt;position:relative;padding-left:60px;text-align:left}
+.options>.option::before{content:counter(opt,upper-alpha);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;line-height:1}
+.options>.option.correct{padding-right:56px}
+.options>.option.correct::before{background:var(--green);border-color:var(--green);color:#fff}
+.options>.option.wrong::before{background:var(--red);border-color:var(--red);color:#fff}
+.options>.option.correct::after{content:"\2713";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
