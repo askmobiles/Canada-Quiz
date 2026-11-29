@@ -74,6 +74,17 @@
     allTopics:    { en: "All chapters",                fr: "Tous les chapitres" },
     showAnswer:   { en: "Show the answer",             fr: "Afficher la réponse" },
     practiceThis: { en: "Practise this section",       fr: "Pratiquer cette section" },
+    practiseChap: { en: "▶ Practise this chapter (%1 questions)", fr: "▶ Pratiquer ce chapitre (%1 questions)" },
+    practiseAll:  { en: "🎯 Practise all chapters: %1 random questions", fr: "🎯 Pratiquer tous les chapitres : %1 questions au hasard" },
+    allChapters:  { en: "All chapters, mixed", fr: "Tous les chapitres, mélangés" },
+    practiseSigns:{ en: "🎯 Practise all signs: %1 random questions", fr: "🎯 Pratiquer tous les panneaux : %1 questions au hasard" },
+    allSignsMix:  { en: "All signs, mixed", fr: "Tous les panneaux, mélangés" },
+    howSigns:     { en: "Practise every sign at once, or pick a group to look at first.",
+                    fr: "Pratiquez tous les panneaux d'un coup, ou choisissez d'abord un groupe à regarder." },
+    howRules:     { en: "Practise everything at once, or pick a chapter to study first.",
+                    fr: "Pratiquez tout d'un coup, ou choisissez d'abord un chapitre à étudier." },
+    studyBelow:   { en: "Tap a question below to see its answer, or start the practice quiz.",
+                    fr: "Touchez une question ci-dessous pour voir sa réponse, ou commencez le quiz de pratique." },
     stopPractice: { en: "Back to studying",            fr: "Retour à l'étude" },
     noTimer:      { en: "No timer — take your time.",  fr: "Sans chronomètre — prenez votre temps." },
     of:           { en: "of",                          fr: "sur" },
@@ -494,9 +505,21 @@
              esc(L(S.cat[c])) + "</button>";
     }).join(" ");
 
+    /* 28 Nov 2026: practice started only from a button under the whole
+       gallery. Now a button for all signs at once, and the group's button
+       sits above its pictures as well as below them. */
+    var ALL_N = 20;
     host.innerHTML =
+      '<p class="center muted" style="margin:0 0 10px">' + esc(T("howSigns")) + "</p>" +
+      '<p class="center" style="margin:0 0 14px"><button class="btn btn-green btn-lg" id="dq-all">' +
+        esc(T("practiseSigns", Math.min(ALL_N, bySec("signs").length))) + "</button></p>" +
       '<div class="center dq-tabs" style="margin-bottom:14px">' + nav + "</div>" +
       '<div id="dq-cat"></div>';
+
+    function jump() {
+      var b = el("#dq-prac-box");
+      if (b && b.scrollIntoView) b.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
     function paint(c) {
       Array.prototype.forEach.call(host.querySelectorAll(".dq-tab"), function (b) {
@@ -515,21 +538,38 @@
           "<h2>" + esc(L(S.cat[c])) + "</h2>" +
           '<p class="muted">' + esc(L(S.catNote[c])) + " " +
              esc(T("signsCount", ids.length)) + ".</p>" +
+          (qcount ? '<p><button class="btn btn-green dq-prac">' + esc(T("practiceThis")) +
+             " (" + esc(T("qCount", qcount)) + ")</button></p>" : "") +
           '<div class="dq-gallery">' + cards + "</div>" +
           (qcount ? '<p class="center" style="margin-top:18px">' +
-             '<button class="btn btn-green" id="dq-prac">' + esc(T("practiceThis")) +
+             '<button class="btn btn-green dq-prac" id="dq-prac">' + esc(T("practiceThis")) +
              " (" + esc(T("qCount", qcount)) + ")</button></p>" : "") +
         "</section>" +
         '<div id="dq-prac-box"></div>';
-      var pb = el("#dq-prac");
-      if (pb) pb.onclick = function () {
-        practice(el("#dq-prac-box"), bySec("signs").filter(function (q) {
-          return q.sign && metaOf(q.sign) && metaOf(q.sign).cat === c;
-        }));
-      };
+      Array.prototype.forEach.call(host.querySelectorAll(".dq-prac"), function (pb) {
+        pb.onclick = function () {
+          practice(el("#dq-prac-box"), bySec("signs").filter(function (q) {
+            return q.sign && metaOf(q.sign) && metaOf(q.sign).cat === c;
+          }));
+          jump();
+        };
+      });
       window.scrollTo(0, 0);
     }
 
+    el("#dq-all").onclick = function () {
+      Array.prototype.forEach.call(host.querySelectorAll(".dq-tab"), function (b) {
+        b.classList.remove("on");
+      });
+      var pool = bySec("signs");
+      el("#dq-cat").innerHTML =
+        '<section class="panel"><h2>' + esc(T("allSignsMix")) + "</h2>" +
+          '<p class="muted">' + esc(T("qCount", Math.min(ALL_N, pool.length))) + " · " +
+          esc(T("noTimer")) + "</p></section>" +
+        '<div id="dq-prac-box"></div>';
+      practice(el("#dq-prac-box"), pick(pool, ALL_N), true, pool);
+      jump();
+    };
     Array.prototype.forEach.call(host.querySelectorAll(".dq-tab"), function (b) {
       b.onclick = function () { paint(b.getAttribute("data-c")); };
     });
@@ -546,7 +586,15 @@
     missStrip(host);
     var topics = P.topics || [];
 
+    /* 28 Nov 2026: a visitor could not find where practice starts -- the quiz
+       sat below a chapter's closed questions with nothing at the top to say so.
+       Now: one button for every chapter at once, and a practise button at the
+       top of each chapter that jumps straight to its quiz. */
+    var ALL_N = 20;
     host.innerHTML =
+      '<p class="center muted" style="margin:0 0 10px">' + esc(T("howRules")) + "</p>" +
+      '<p class="center" style="margin:0 0 14px"><button class="btn btn-green btn-lg" id="dq-all">' +
+        esc(T("practiseAll", Math.min(ALL_N, bySec("rules").length))) + "</button></p>" +
       '<div class="center dq-tabs" style="margin-bottom:14px">' +
         topics.map(function (t) {
           return '<button class="btn btn-ghost dq-tab" data-t="' + t.id + '">' +
@@ -564,6 +612,8 @@
         '<section class="panel">' +
           "<h2>" + esc(L(t)) + "</h2>" +
           '<p class="muted">' + esc(T("qCount", list.length)) + " · " + esc(T("noTimer")) + "</p>" +
+          '<p><button class="btn btn-green" id="dq-go">' + esc(T("practiseChap", list.length)) + "</button></p>" +
+          '<p class="muted" style="font-size:14px">' + esc(T("studyBelow")) + "</p>" +
           '<div id="dq-learn"></div>' +
         "</section>" +
         '<div id="dq-prac-box"></div>';
@@ -574,9 +624,30 @@
           "</strong></p><div class=\"explain\">" + esc(qExpl(q)) + "</div></details>";
       }).join("");
       practice(el("#dq-prac-box"), list, true);
+      el("#dq-go").onclick = function () { jump(); };
       window.scrollTo(0, 0);
     }
 
+    function jump() {
+      var b = el("#dq-prac-box");
+      if (b && b.scrollIntoView) b.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function paintAll() {
+      Array.prototype.forEach.call(host.querySelectorAll(".dq-tab"), function (b) {
+        b.classList.remove("on");
+      });
+      var pool = bySec("rules");
+      el("#dq-cat").innerHTML =
+        '<section class="panel"><h2>' + esc(T("allChapters")) + "</h2>" +
+          '<p class="muted">' + esc(T("qCount", Math.min(ALL_N, pool.length))) + " · " +
+          esc(T("noTimer")) + "</p></section>" +
+        '<div id="dq-prac-box"></div>';
+      practice(el("#dq-prac-box"), pick(pool, ALL_N), true, pool);
+      jump();
+    }
+
+    el("#dq-all").onclick = paintAll;
     Array.prototype.forEach.call(host.querySelectorAll(".dq-tab"), function (b) {
       b.onclick = function () { paint(b.getAttribute("data-t")); };
     });
