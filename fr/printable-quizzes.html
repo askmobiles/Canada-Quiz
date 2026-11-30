@@ -30,9 +30,27 @@ html[data-theme="dark"] section.band{background:transparent;border-image:linear-
 html[data-theme="dark"] .home-band{border-image:linear-gradient(#162033,#162033) fill 0//0 100vmax}
 @media (min-width:1000px){.hb-tests>.panel>div:nth-child(2){flex-basis:640px!important}}
 @media (max-width:900px){.hero-split .hero-badges{justify-content:center}}
-@media (min-width:1000px){.hero-split .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:40px}.hero-split h1{font-size:40px}.grid:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.grid:not([style*="grid-template"])>:last-child:nth-child(3n+1):nth-child(n+7){grid-column:2}}</style>
-<link rel="stylesheet" href="../css/style.css?v=308cfead" media="print" onload="this.media='all';this.onload=null">
-<noscript><link rel="stylesheet" href="../css/style.css?v=308cfead"></noscript>
+@media (min-width:1000px){.hero-split .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:40px}.hero-split h1{font-size:40px}.grid:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.grid:not([style*="grid-template"])>:last-child:nth-child(3n+1):nth-child(n+7){grid-column:2}}
+
+/* big screens: the home page and the six section pages use more of the screen (30 Nov 2026) */
+@media (min-width:1500px){
+body:has(main :is(.hero-split,section.band)) .container{max-width:1240px}
+body:has(main :is(.hero-split,section.band)) main :is(.grid,.prov-grid):not([style*="grid-template"]){display:flex;flex-wrap:wrap;justify-content:center}
+body:has(main :is(.hero-split,section.band)) main .grid:not([style*="grid-template"])>*{flex:0 0 calc((100% - 54px)/4);min-width:0}
+body:has(main :is(.hero-split,section.band)) main .grid:not([style*="grid-template"]):is(:has(>:nth-child(6):last-child),:has(>:nth-child(9):last-child))>*{flex-basis:calc((100% - 36px)/3)}
+body:has(main :is(.hero-split,section.band)) main .prov-grid>*{flex:0 0 calc((100% - 64px)/5);min-width:0}
+main .hero-split h1{font-size:50px}
+main .hero-split .hero-art img{max-width:620px}
+main .hero-split .hero-copy>p:not(.hero-cta){font-size:19px}
+}
+@media (min-width:1900px){
+body:has(main :is(.hero-split,section.band)) .container{max-width:1440px}
+main .hero-split h1{font-size:56px}
+}
+.hero-split .home-pick-h{max-width:none;margin:0 0 8px}
+@media (min-width:901px){.hero-split .home-pick ul{max-width:520px}.tp-hero.band{padding-left:0;padding-right:0}}</style>
+<link rel="stylesheet" href="../css/style.css?v=9f8745cf" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="../css/style.css?v=9f8745cf"></noscript>
 <style>
 /* ---- on screen ---- */
 .pw-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;
