@@ -344,6 +344,10 @@ html[data-theme="dark"] .options>.option::before{background:var(--card);color:va
 html[data-theme="dark"] .options>.option.correct::before{background:var(--green);color:#fff}
 html[data-theme="dark"] .options>.option.wrong::before{background:var(--red);color:#fff}
 html[data-theme="dark"] .options>.option.correct::after{background:var(--green);color:#fff}
+html[data-theme="dark"] .hero-split{background:linear-gradient(180deg,#172638 0%,#152133 80%,#322815 100%);border-bottom:1px solid #264a73}
+html[data-theme="dark"] section.band{border-image:linear-gradient(180deg,#264973 0%,#264673 100%) fill 0//0 100vmax}
+html[data-theme="dark"][data-theme="dark"] .hero-split{background:linear-gradient(180deg,#172338 0%,#141b29 100%);border-bottom-color:#262d3b}
+html[data-theme="dark"][data-theme="dark"] section.band{border-image:linear-gradient(180deg,#172338 0%,#141b29 100%) fill 0//0 100vmax}
 @media(max-width:620px){html[data-theme="dark"] .cq-pairs .cq-table td{color:var(--muted)}}
 @media (max-width:899px){html[data-theme="dark"] .nav-item{border-top:1px solid rgba(52,56,70,0.22)}}
 html[data-theme="dark"] .drv-tabs a{background:var(--card);color:var(--ink)}
