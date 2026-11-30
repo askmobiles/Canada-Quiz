@@ -51,7 +51,10 @@
        out of the way completely. The page sets the class; no other page
        uses it. They come back the moment the round is answered. */
     + "body.cq-aiming .tv-btn{display:none!important}"
-    + "@media (max-width:560px){.tv-btn{padding:0;width:48px;height:48px;font-size:0;display:flex;align-items:center;justify-content:center}"
+    + "@media (max-width:560px){.tv-btn{padding:0;width:42px;height:42px;font-size:0;display:flex;align-items:center;justify-content:center;"
+    /* 30 Nov 2026: beside the full-screen button, not above it. Stacked, the
+       two covered the right end of two answers, where the tick is drawn. */
+    + "right:calc(56px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px))}"
     + ".tv-btn .tvb-ico{font-size:21px}}"
     + "html.fs-touch .tv-btn{display:block}"
     /* on a desktop the button only appears when casting is genuinely possible */

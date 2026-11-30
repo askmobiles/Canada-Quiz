@@ -679,7 +679,11 @@
             /* the paragraph being read, so a child can follow with a finger */
             ".ra-now{background:#fff3c4;border-radius:10px;box-shadow:0 0 0 8px #fff3c4}" +
             "@media(prefers-reduced-motion:reduce){.ra-now{transition:none}}" +
-            "@media(max-width:520px){.ra-btn{width:100%;box-sizing:border-box}}";
+            /* 30 Nov 2026: on a phone the quiz button is a small one at the top right, so
+               the question and all four answers fit on the screen under it */
+            "@media(max-width:700px){.ra-btn:not(.ra-story){display:block;width:auto;margin:0 0 6px auto;" +
+            "padding:5px 12px;font-size:13px;min-height:36px;box-shadow:none}}" +
+            "@media(max-width:520px){.ra-story{width:100%;box-sizing:border-box}}";
   var st = document.createElement("style");
   st.textContent = css;
   document.head.appendChild(st);

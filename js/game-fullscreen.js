@@ -24,7 +24,8 @@
     + '.fs-btn:active{transform:scale(.96)}'
     /* see the note in js/tv-mode.js - icon only on a phone so the button
        stops covering the game it is offering to enlarge */
-    + '@media (max-width:560px){.fs-btn{padding:0;width:48px;height:48px;font-size:0;'
+    + '@media (max-width:560px){.fs-btn{padding:0;width:42px;height:42px;font-size:0;'
+    + 'right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));'
     + 'display:flex;align-items:center;justify-content:center}'
     /* see js/tv-mode.js - hidden while the player is aiming at a map */
     + 'body.cq-aiming .fs-btn{display:none!important}'

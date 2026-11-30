@@ -346,8 +346,15 @@ html[data-theme="dark"] .options>.option.wrong::before{background:var(--red);col
 html[data-theme="dark"] .options>.option.correct::after{background:var(--green);color:#fff}
 html[data-theme="dark"] section.band{border-image:linear-gradient(180deg,#264973 0%,#264673 100%) fill 0//0 100vmax}
 html[data-theme="dark"][data-theme="dark"] section.band{border-image:linear-gradient(180deg,#172338 0%,#141b29 100%) fill 0//0 100vmax}
+html[data-theme="dark"] .sz-opts>.sz-opt::before{background:var(--card);color:var(--muted)}
+html[data-theme="dark"] .sz-opts>.sz-opt.right{background:#193833;color:#bcf1ea}
+html[data-theme="dark"] .sz-opts>.sz-opt.right::before{background:var(--green);color:#fff}
+html[data-theme="dark"] .sz-opts>.sz-opt.wrong{background:#35161a}
+html[data-theme="dark"] .sz-opts>.sz-opt.wrong::before{background:var(--red);color:#fff}
+html[data-theme="dark"] .sz-opts>.sz-opt.right::after{background:var(--green);color:#fff}
 @media(max-width:620px){html[data-theme="dark"] .cq-pairs .cq-table td{color:var(--muted)}}
 @media (max-width:899px){html[data-theme="dark"] .nav-item{border-top:1px solid rgba(52,56,70,0.22)}}
+@media (max-width:700px),(max-height:820px){html[data-theme="dark"] div.cq-stick{background:var(--card)}}
 html[data-theme="dark"] .drv-tabs a{background:var(--card);color:var(--ink)}
 html[data-theme="dark"] .drv-tabs a[aria-current=page]{background:var(--red);color:#fff}
 html[data-theme="dark"] .th-m{background:var(--card)}

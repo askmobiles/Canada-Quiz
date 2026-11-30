@@ -238,7 +238,7 @@
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
-  var FRVER = {core:"ac7fcf2b",gk:"7ab9faf7",cit:"39b23f25",fun:"d810fd57",drive:"e7fc0e19",kids:"71e99c45"};
+  var FRVER = {core:"ebc51287",gk:"79d96ca8",cit:"ea0913b2",fun:"d810fd57",drive:"c7878b9f",kids:"71e99c45"};
   function loadFrench(done) {
     /* The dictionary is split into chunks by tools/split_fr.py. Every French
        page needs "core" (the header, footer and UI strings site.js injects);
@@ -691,4 +691,147 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+})();
+
+/* ---------------------------------------------------------------------------
+   Quizzes that stay put (30 November 2026).
+
+   On a phone, or on any short screen, answering a question pushed the
+   explanation and the Next button below the bottom of the screen, so every
+   question meant scrolling down to find Next and back up to read the next
+   question. Two things fix that, on every quiz and test of the site:
+
+     * the stylesheet makes the quiz box compact on small screens (see
+       "quiz box that fits one screen" in css/style.css);
+     * this keeps on screen what the player needs: the Next button sticks to
+       the bottom of the screen as soon as it appears, the answers are never
+       left under it, and a new question starts at the top of its box.
+
+   It scrolls only when something the player needs is off the screen, and only
+   as far as needed. It holds no words. It works by the shapes every quiz
+   engine on the site already shares: answers inside .options, #opts or
+   .sz-opts, and a Next button whose id contains "next".
+--------------------------------------------------------------------------- */
+(function () {
+  "use strict";
+  var OPT = ".options .option,.options>button,#opts button,.sz-opt";
+  var HOLD = ".options,#opts,.sz-opts";
+
+  function vis(e) { return !!e && e.offsetParent !== null && e.getBoundingClientRect().height > 0; }
+  function small() { return window.innerWidth <= 700 || window.innerHeight <= 820; }
+  function boxOf(o) { return o.closest(".kq-play,[id$='Play'],[id^='szPane'],.panel,section") || o.parentElement; }
+  /* where the page content starts: under the header when the header is pinned */
+  function roof() {
+    var h = document.querySelector(".site-header");
+    if (!h) return 0;
+    var p = window.getComputedStyle(h).position;
+    return (p === "sticky" || p === "fixed") ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+  }
+  function nextOf(box) {
+    var bs = box.querySelectorAll("button,a.btn");
+    /* dq-pn: the Next button of the driving practice by chapter */
+    for (var i = 0; i < bs.length; i++) if (/next|^dq-pn$/i.test(bs[i].id) && vis(bs[i])) return bs[i];
+    return null;
+  }
+  function rowOf(nx) {
+    var r = nx.parentElement;
+    return (r && r.children.length === 1 && r.tagName === "DIV") ? r : nx;
+  }
+  function move(dy) {
+    if (Math.abs(dy) < 6) return;
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { window.scrollBy({ top: dy, behavior: calm ? "auto" : "smooth" }); }
+    catch (e) { window.scrollBy(0, dy); }
+  }
+  function unstick(box) {
+    var rows = box.querySelectorAll(".cq-stick");
+    for (var i = 0; i < rows.length; i++) {
+      var b = rows[i].matches("button,a") ? rows[i] : rows[i].querySelector("button,a");
+      if (!vis(b)) rows[i].classList.remove("cq-stick");
+    }
+  }
+
+  /* after an answer: Next sticks to the bottom; the answers stay above it */
+  function answered(hold) {
+    if (!small() || !vis(hold)) return;
+    var box = boxOf(hold), nx = nextOf(box), bar = 0;
+    if (nx) {
+      var row = rowOf(nx);
+      row.classList.add("cq-stick");
+      bar = row.getBoundingClientRect().height + 8;
+    }
+    var floor = window.innerHeight - bar - 6;
+    var must = hold.getBoundingClientRect().bottom - floor;          /* answers hidden */
+    var last = nx ? rowOf(nx).previousElementSibling : null;         /* the explanation */
+    var want = (vis(last) ? last.getBoundingClientRect().bottom : hold.getBoundingClientRect().bottom) - floor;
+    var slack = box.getBoundingClientRect().top - roof() - 6;        /* room before the question leaves */
+    var dy = Math.max(must, Math.min(want, slack));
+    if (dy > 0) move(dy);
+  }
+
+  /* a new question, or a quiz that has just started: begin at the top of its box.
+     A quiz that the tap has just opened always starts at the top of the screen,
+     so it does not creep down question by question afterwards. A tap that is
+     neither inside a quiz nor opened one moves nothing. */
+  var shown = [];
+  function fresh(t) {
+    if (!small()) return;
+    var holds = document.querySelectorAll(HOLD), vh = window.innerHeight;
+    for (var i = 0; i < holds.length; i++) {
+      if (!vis(holds[i])) continue;
+      var box = boxOf(holds[i]), r = box.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) continue;                      /* not the quiz in front of the player */
+      var opened = shown.indexOf(holds[i]) < 0;
+      if (!opened && !box.contains(t)) continue;
+      unstick(box);
+      var top = roof() + 6;
+      if (opened || r.top < top - 2) move(r.top - top);              /* start at the top */
+      else if (r.bottom > vh) move(Math.min(r.bottom - vh + 6, r.top - top));
+      return;
+    }
+  }
+  document.addEventListener("click", function () {                   /* what was on show before the tap */
+    shown = [];
+    var holds = document.querySelectorAll(HOLD);
+    for (var i = 0; i < holds.length; i++) if (vis(holds[i])) shown.push(holds[i]);
+  }, true);
+
+  /* Several quizzes jump to the very top of the page for every new question
+     (window.scrollTo(0,0) in their own code). On a small screen that put the
+     header back above the question each time, and the page slid again after
+     every answer. While a question is on the screen, "the top" now means the
+     top of the quiz box, so the box sits in the same place for every question.
+     Result screens, where no answers are showing, still go to the real top. */
+  var realScrollTo = window.scrollTo;
+  function quizTop() {
+    var holds = document.querySelectorAll(HOLD);
+    for (var i = 0; i < holds.length; i++) {
+      if (!vis(holds[i])) continue;
+      var box = boxOf(holds[i]);
+      unstick(box);
+      return Math.max(0, box.getBoundingClientRect().top + window.pageYOffset - roof() - 6);
+    }
+    return null;
+  }
+  window.scrollTo = function (x, y) {
+    if (arguments.length === 2 && x === 0 && y === 0 && small()) {
+      var q = quizTop();
+      if (q !== null) return realScrollTo.call(window, 0, q);
+    }
+    return realScrollTo.apply(window, arguments);
+  };
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !t.closest("main")) return;
+    var opt = t.closest(OPT);
+    if (opt) {
+      var hold = opt.closest(HOLD);
+      if (!hold) return;
+      setTimeout(function () { answered(hold); }, 70);
+      setTimeout(function () { answered(hold); }, 450);
+      return;
+    }
+    if (t.closest("button,a.btn,.sz-tab")) setTimeout(function () { fresh(t); }, 90);
+  });
 })();

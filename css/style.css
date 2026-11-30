@@ -1628,3 +1628,49 @@ body:has(main :is(.hm-hero,section.band)) main .prov-grid>*{flex:0 0 calc((100% 
 @media (min-width:1900px){
 body:has(main :is(.hm-hero,section.band)) .container{max-width:1440px}
 }
+
+/* quiz box that fits one screen: phones and short screens (30 Nov 2026).
+   The Next button sticks to the bottom once it appears (js/site.js adds .cq-stick). */
+@media (max-width:700px),(max-height:820px){
+.quiz-meta{gap:4px 8px;margin-bottom:4px}
+.progress{margin:4px 0 10px}
+.options{gap:8px;margin:10px 0}
+.options>.option{padding-top:10px;padding-bottom:10px;min-height:44px;line-height:1.3}
+.explain{padding:10px 14px;margin-top:10px;line-height:1.45}
+#question-text,#qtext{margin:8px 0 10px;line-height:1.3}
+.cq-stick{position:sticky;bottom:8px;z-index:5}
+div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--card);box-shadow:0 -12px 10px -12px rgba(43,45,66,.28)}
+}
+@media (max-width:700px){
+.quiz-meta .pill{font-size:13px;padding:4px 10px;margin:0}
+.quiz-meta .qz-pct{display:none}
+.quiz-meta .timer{font-size:16px}
+.progress{height:8px}
+.qz-segs{display:none!important}
+#question-text,#qtext,#dq-q{font-size:20px}
+.options>.option{padding-left:52px;padding-right:12px;font-size:15.5px}
+.options>.option::before{left:12px;width:28px;height:28px;font-size:14px}
+.options>.option.correct{padding-right:46px}
+.options>.option.correct::after{right:10px;width:26px;height:26px;font-size:15px}
+.explain{font-size:14.5px;padding:10px 12px}
+.dq-sign-lg svg{width:100px;height:100px}
+.sz-q{font-size:1.1rem!important;margin-bottom:8px!important}
+.sz-opts{gap:8px!important}
+}
+
+/* the grade-lesson quizzes (.sz-opt) answer the same way as every other quiz:
+   letters A to D, the right one green with a tick, a wrong pick red (30 Nov 2026) */
+.sz-opts{counter-reset:szo}
+.sz-opts>.sz-opt{counter-increment:szo;position:relative;padding-left:60px!important;text-align:left}
+.sz-opts>.sz-opt::before{content:counter(szo,upper-alpha);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;line-height:1}
+.sz-opts>.sz-opt.right{padding-right:56px!important;border-color:var(--green);background:#e6f7f4;font-weight:800;color:#14695f}
+.sz-opts>.sz-opt.right::before{background:var(--green);border-color:var(--green);color:#fff}
+.sz-opts>.sz-opt.wrong{border-color:var(--red);background:#fdecee}
+.sz-opts>.sz-opt.wrong::before{background:var(--red);border-color:var(--red);color:#fff}
+.sz-opts>.sz-opt.right::after{content:"\2713";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+@media (max-width:700px){
+.sz-opts>.sz-opt{padding-left:52px!important;padding-top:10px;padding-bottom:10px}
+.sz-opts>.sz-opt::before{left:12px;width:28px;height:28px;font-size:14px}
+.sz-opts>.sz-opt.right{padding-right:46px!important}
+.sz-opts>.sz-opt.right::after{right:10px;width:26px;height:26px;font-size:15px}
+}
