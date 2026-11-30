@@ -666,6 +666,8 @@ html[data-theme="dark"] .hm-pick-h{color:var(--ink)}
 html[data-theme="dark"] .hm-big{color:#fff}
 html[data-theme="dark"] .hm-big-a{background:#d0142c}
 html[data-theme="dark"] .hm-big-b{background:#0f3b3a}
+html[data-theme="dark"] .hm-big-c{background:#f4b400;color:#3d3000}
+html[data-theme="dark"] .hm-big-d{background:#8a1f3d}
 html[data-theme="dark"] .hm-more4 a{background:#1d2029;border:1px solid #695330;color:var(--ink)}
 html[data-theme="dark"] .hm-more4 a:hover{border-color:#d0142c;color:#f2939a}
 html[data-theme="dark"] .hm-ticks{color:var(--muted)}
@@ -689,18 +691,6 @@ html[data-theme="dark"] .hm-quiz-go{border-top:1px dashed #6b532e}
 html[data-theme="dark"] .hm-next{color:#f2939a}
 html[data-theme="dark"] .hm-stats{background:linear-gradient(100deg,#d0142c 0%,#c1121f 60%,#b3261a 100%);color:#fff}
 html[data-theme="dark"] .hm-stats li{border-left:2px solid rgba(52,56,70,0.35)}
-html[data-theme="dark"] .hm-doors{background:#1d2029}
-html[data-theme="dark"] .hm-door{background:#1d2029}
-html[data-theme="dark"] .hm-door>p{color:var(--muted)}
-html[data-theme="dark"] .hm-door li a{color:var(--ink)}
-html[data-theme="dark"] .hm-door li a::after{color:var(--muted)}
-html[data-theme="dark"] .hm-door li a:hover{color:#f2939a}
-html[data-theme="dark"] .d1 .e{background:#37171b}
-html[data-theme="dark"] .d2 .e{background:#1f3834}
-html[data-theme="dark"] .d3 .e{background:#3f341a}
-html[data-theme="dark"] .d1{border-top:6px solid #d0142c}
-html[data-theme="dark"] .d2{border-top:6px solid #0f3b3a}
-html[data-theme="dark"] .d3{border-top:6px solid #e9a100}
 html[data-theme="dark"] .hm-btn-pine{background:#0f3b3a}
 html[data-theme="dark"] .hm-btn-gold{background:#f4b400;color:#3d3000}
 html[data-theme="dark"] .hm-drive{background:#0f3b3a;color:#fff}
@@ -723,19 +713,22 @@ html[data-theme="dark"] .t3{background:#3f341a}
 html[data-theme="dark"] .t4{background:#1f1839}
 html[data-theme="dark"] .t5{background:#3c2719}
 html[data-theme="dark"] .t6{background:#172738}
-html[data-theme="dark"] .hm-day{background:#3c3219}
-html[data-theme="dark"] .hm-day-card{background:#1d2029;border:1px solid #735e26}
-html[data-theme="dark"] .hm-day-card p{color:var(--muted)}
+html[data-theme="dark"] .hm-school{background:#3c3219}
+html[data-theme="dark"] .hm-grades a{background:#1d2029;border:1px solid #735e26;color:var(--ink)}
+html[data-theme="dark"] .hm-grades a::after{color:var(--muted)}
+html[data-theme="dark"] .hm-grades a:hover{border-color:#0f3b3a;color:#d1f2f1}
+html[data-theme="dark"] .hm-cit{background:#1d2029}
 html[data-theme="dark"] .hm-hist{background:#1d2029}
 html[data-theme="dark"] .hm-more{color:var(--muted)}
-html[data-theme="dark"] .hm-new{background:#352916}
+html[data-theme="dark"] .hm-new{background:#1d2029}
 html[data-theme="dark"] .hm-new-grid a{background:#1d2029;border:1px solid #6b532e;color:var(--ink)}
 html[data-theme="dark"] .hm-new-grid a:hover{border-color:#d0142c;color:#f2939a}
-html[data-theme="dark"] .hm-free{background:#1d2029}
+html[data-theme="dark"] .hm-free{background:#352916}
 html[data-theme="dark"] .hm-free p{color:var(--muted)}
-html[data-theme="dark"][data-theme="dark"] .hm-hero,html[data-theme="dark"][data-theme="dark"] .hm-fun,html[data-theme="dark"][data-theme="dark"] .hm-new{background:#16181f}
-html[data-theme="dark"][data-theme="dark"] .hm-doors,html[data-theme="dark"][data-theme="dark"] .hm-hist,html[data-theme="dark"][data-theme="dark"] .hm-free{background:#12141a}
-html[data-theme="dark"][data-theme="dark"] .hm-day{background:#231c0c}
+html[data-theme="dark"][data-theme="dark"] .hm-hero,html[data-theme="dark"][data-theme="dark"] .hm-fun{background:#16181f}
+html[data-theme="dark"][data-theme="dark"] .hm-hist,html[data-theme="dark"][data-theme="dark"] .hm-cit,html[data-theme="dark"][data-theme="dark"] .hm-new{background:#12141a}
+html[data-theme="dark"][data-theme="dark"] .hm-free{background:#16181f}
+html[data-theme="dark"][data-theme="dark"] .hm-school{background:#231c0c}
 html[data-theme="dark"][data-theme="dark"] .hm-drive{background:#0b2a29}
 html[data-theme="dark"][data-theme="dark"] .hm-big-a{background:#d0142c;color:#fff}
 html[data-theme="dark"][data-theme="dark"] .hm-big-b{background:#17605d;color:#fff}
