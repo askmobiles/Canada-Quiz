@@ -2,7 +2,7 @@
 <html lang="fr" data-lang="fr">
 <head>
 <meta charset="UTF-8">
-<!--cq-theme--><script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('cq-theme')}catch(e){}var dark=t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);d.setAttribute('data-theme-ok','1');window.CQ_DARK='../css/dark.css?v=5807a187';if(dark){d.setAttribute('data-theme','dark');document.write('<link rel="stylesheet" id="cq-dark" href="../css/dark.css?v=5807a187">')}var s=null,q=/[?&]season=([a-z]+)/.exec(location.search);if(q){s=q[1]}else{try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),y=0,m=0,n=0;p.forEach(function(x){if(x.type==='year')y=+x.value;if(x.type==='month')m=+x.value;if(x.type==='day')n=+x.value});var k=m*100+n,t=Date.UTC(y,m-1,n)/864e5,a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,r=Math.floor((a+11*h+22*l)/451),e=Date.UTC(y,Math.floor((h+l-7*r+114)/31)-1,(h+l-7*r+114)%31+1)/864e5,g=Date.UTC(y,9,1+(8-new Date(Date.UTC(y,9,1)).getUTCDay())%7+7)/864e5;s=k===1111?'remembrance':(k>=1231||k<=102)?'newyear':(k>=1218&&k<=1226)?'christmas':(t>=e-2&&t<=e+1)?'easter':(t>=g-2&&t<=g)?'thanksgiving':(k>=1020&&k<=1031)?'halloween':(k>=624&&k<=702)?'canadaday':(k>=212&&k<=214)?'valentine':k===215?'flagday':(k>=315&&k<=317)?'stpatrick':(k>=1201||k<=319)?'winter':k<=620?'spring':k<=921?'summer':'autumn';}catch(e){}}if(s&&s!=='none'){d.setAttribute('data-season',s);document.write('<link rel="stylesheet" href="../css/seasons.css?v=175c1772">')}})();</script><!--/cq-theme-->
+<!--cq-theme--><script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('cq-theme')}catch(e){}var dark=t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);d.setAttribute('data-theme-ok','1');window.CQ_DARK='../css/dark.css?v=3b6eda84';if(dark){d.setAttribute('data-theme','dark');document.write('<link rel="stylesheet" id="cq-dark" href="../css/dark.css?v=3b6eda84">')}var s=null,q=/[?&]season=([a-z]+)/.exec(location.search);if(q){s=q[1]}else{try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),y=0,m=0,n=0;p.forEach(function(x){if(x.type==='year')y=+x.value;if(x.type==='month')m=+x.value;if(x.type==='day')n=+x.value});var k=m*100+n,t=Date.UTC(y,m-1,n)/864e5,a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,r=Math.floor((a+11*h+22*l)/451),e=Date.UTC(y,Math.floor((h+l-7*r+114)/31)-1,(h+l-7*r+114)%31+1)/864e5,g=Date.UTC(y,9,1+(8-new Date(Date.UTC(y,9,1)).getUTCDay())%7+7)/864e5;s=k===1111?'remembrance':(k>=1231||k<=102)?'newyear':(k>=1218&&k<=1226)?'christmas':(t>=e-2&&t<=e+1)?'easter':(t>=g-2&&t<=g)?'thanksgiving':(k>=1020&&k<=1031)?'halloween':(k>=624&&k<=702)?'canadaday':(k>=212&&k<=214)?'valentine':k===215?'flagday':(k>=315&&k<=317)?'stpatrick':(k>=1201||k<=319)?'winter':k<=620?'spring':k<=921?'summer':'autumn';}catch(e){}}if(s&&s!=='none'){d.setAttribute('data-season',s);document.write('<link rel="stylesheet" href="../css/seasons.css?v=175c1772">')}})();</script><!--/cq-theme-->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Panneaux routiers (C.-B.) — tous les panneaux expliqués</title>
 <meta name="description" content="Tous les panneaux routiers à connaître pour l&#x27;examen classe 7L en Colombie-Britannique, expliqués un par un, avec pratique gratuite et sans inscription.">
@@ -80,9 +80,26 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 .sz-opts>.sz-opt::before{left:12px;width:28px;height:28px;font-size:14px}
 .sz-opts>.sz-opt.right{padding-right:46px!important}
 .sz-opts>.sz-opt.right::after{right:10px;width:26px;height:26px;font-size:15px}
-}</style>
-<link rel="stylesheet" href="../css/style.css?v=6c45ebbf" media="print" onload="this.media='all';this.onload=null">
-<noscript><link rel="stylesheet" href="../css/style.css?v=6c45ebbf"></noscript>
+}
+
+/* quiz box shades (30 Nov 2026): the quiz sits on soft cream, the answers are
+   white cards on it, a road sign has its own white tile, and the explanation
+   turns green when the answer was right and red when it was wrong. Same look
+   as the question card on the home page. */
+.panel:has(> .options),.panel:has(> #opts),.kq-play,#szQuizPlay,#szChalPlay,#szPanePractice{background:#fbf6ee;border:1px solid #eadfce}
+.kq-play,#szQuizPlay,#szChalPlay,#szPanePractice{border-radius:16px;padding:14px 16px}
+.panel:has(> .options)>.quiz-meta,.panel:has(> #opts)>.quiz-meta{background:#fff;border:1px solid #eadfce;border-radius:12px;padding:6px 10px}
+.panel:has(> .options) .progress,.panel:has(> #opts) .progress{background:#efe5d6}
+.options>.option,.options>button,#opts>button,.sz-opts>.sz-opt{background:#fff;border-color:#e7dccb}
+.options>.option:hover:not(.correct):not(.wrong):not(.disabled){border-color:#d0142c;background:#fff8f8}
+#dq-art .dq-sign,#dq-part .dq-sign{background:#fff;border:1px solid #eadfce;border-radius:16px;padding:10px;width:max-content;margin:0 auto 8px}
+.options:has(.wrong)~.explain,#opts:has(.wrong)~.explain,.sz-opts:has(.wrong)~.sz-exp{background:#fdecee;border-left-color:#e32231;color:#5b1a22}
+.options:has(.correct):not(:has(.wrong))~.explain,#opts:has(.correct):not(:has(.wrong))~.explain,.sz-opts:has(.right):not(:has(.wrong))~.sz-exp{background:#e6f7f4;border-left-color:#2a9d8f;color:#0f4d45}
+.panel:has(> .options) .ra-btn:not(.ra-story),.kq-play .ra-btn:not(.ra-story){display:block;width:auto;margin:0 0 8px auto;padding:6px 14px;font-size:13.5px;min-height:36px;box-shadow:none;background:#fff}
+.dq-chap-h{margin-bottom:12px}
+.panel:has(> .options) div.cq-stick,.panel:has(> #opts) div.cq-stick,.kq-play div.cq-stick,#szQuizPlay div.cq-stick,#szChalPlay div.cq-stick,#szPanePractice div.cq-stick{background:#fbf6ee}</style>
+<link rel="stylesheet" href="../css/style.css?v=84045e5e" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="../css/style.css?v=84045e5e"></noscript>
 <link rel="icon" href="../brand/favicon.svg?v=2e301691" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../brand/apple-touch-icon.png?v=e5ca0b50">
 <link rel="manifest" href="../site.webmanifest">
@@ -626,7 +643,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 
   <script src="../js/driving/signs.js?v=5b33a1d4"></script>
   <script src="../js/driving/bc.js?v=ab5b7a3d"></script>
-  <script src="../js/driving-engine.js?v=e4a8773f"></script>
+  <script src="../js/driving-engine.js?v=80d287f0"></script>
   <script>
     CQDrive.studySigns("#drive-signs");
   </script>

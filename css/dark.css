@@ -352,6 +352,16 @@ html[data-theme="dark"] .sz-opts>.sz-opt.right::before{background:var(--green);c
 html[data-theme="dark"] .sz-opts>.sz-opt.wrong{background:#35161a}
 html[data-theme="dark"] .sz-opts>.sz-opt.wrong::before{background:var(--red);color:#fff}
 html[data-theme="dark"] .sz-opts>.sz-opt.right::after{background:var(--green);color:#fff}
+html[data-theme="dark"] .panel:has(> .options),html[data-theme="dark"] .panel:has(> #opts),html[data-theme="dark"] .kq-play,html[data-theme="dark"] #szQuizPlay,html[data-theme="dark"] #szChalPlay,html[data-theme="dark"] #szPanePractice{background:#352916;border:1px solid #6b532e}
+html[data-theme="dark"] .panel:has(> .options)>.quiz-meta,html[data-theme="dark"] .panel:has(> #opts)>.quiz-meta{background:#1d2029;border:1px solid #6b532e}
+html[data-theme="dark"] .panel:has(> .options) .progress,html[data-theme="dark"] .panel:has(> #opts) .progress{background:#3d311f}
+html[data-theme="dark"] .options>.option,html[data-theme="dark"] .options>button,html[data-theme="dark"] #opts>button,html[data-theme="dark"] .sz-opts>.sz-opt{background:#1d2029;border-color:#695330}
+html[data-theme="dark"] .options>.option:hover:not(.correct):not(.wrong):not(.disabled){border-color:#d0142c;background:#1d2029}
+html[data-theme="dark"] #dq-art .dq-sign,html[data-theme="dark"] #dq-part .dq-sign{background:#1d2029;border:1px solid #6b532e}
+html[data-theme="dark"] .options:has(.wrong)~.explain,html[data-theme="dark"] #opts:has(.wrong)~.explain,html[data-theme="dark"] .sz-opts:has(.wrong)~.sz-exp{background:#35161a;border-left-color:#e32231;color:#edc3c8}
+html[data-theme="dark"] .options:has(.correct):not(:has(.wrong))~.explain,html[data-theme="dark"] #opts:has(.correct):not(:has(.wrong))~.explain,html[data-theme="dark"] .sz-opts:has(.right):not(:has(.wrong))~.sz-exp{background:#193833;border-left-color:#2a9d8f;color:#c8f3ed}
+html[data-theme="dark"] .panel:has(> .options) .ra-btn:not(.ra-story),html[data-theme="dark"] .kq-play .ra-btn:not(.ra-story){background:#1d2029}
+html[data-theme="dark"] .panel:has(> .options) div.cq-stick,html[data-theme="dark"] .panel:has(> #opts) div.cq-stick,html[data-theme="dark"] .kq-play div.cq-stick,html[data-theme="dark"] #szQuizPlay div.cq-stick,html[data-theme="dark"] #szChalPlay div.cq-stick,html[data-theme="dark"] #szPanePractice div.cq-stick{background:#352916}
 @media(max-width:620px){html[data-theme="dark"] .cq-pairs .cq-table td{color:var(--muted)}}
 @media (max-width:899px){html[data-theme="dark"] .nav-item{border-top:1px solid rgba(52,56,70,0.22)}}
 @media (max-width:700px),(max-height:820px){html[data-theme="dark"] div.cq-stick{background:var(--card)}}

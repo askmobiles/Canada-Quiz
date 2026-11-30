@@ -85,6 +85,9 @@
                     fr: "Faites le test de cette partie, ou choisissez d'abord un chapitre à étudier ci-dessous." },
     studyBelow:   { en: "Tap a question below to see its answer, or start the practice quiz.",
                     fr: "Touchez une question ci-dessous pour voir sa réponse, ou commencez le quiz de pratique." },
+    studyHead:    { en: "All %1 questions, with their answers", fr: "Les %1 questions, avec leurs réponses" },
+    studyTap:     { en: "Tap a question to see its answer and why.", fr: "Touchez une question pour voir sa réponse et pourquoi." },
+    signsHead:    { en: "The signs in this group", fr: "Les panneaux de ce groupe" },
     stopPractice: { en: "Back to studying",            fr: "Retour à l'étude" },
     noTimer:      { en: "No timer — take your time.",  fr: "Sans chronomètre — prenez votre temps." },
     of:           { en: "of",                          fr: "sur" },
@@ -571,12 +574,14 @@
              esc(T("signsCount", ids.length)) + ".</p>" +
           (qcount ? '<p><button class="btn btn-green dq-prac">' + esc(T("practiceThis")) +
              " (" + esc(T("qCount", qcount)) + ")</button></p>" : "") +
+          /* 30 Nov 2026: the quiz opens here, under the button, not below the pictures */
+          '<div id="dq-prac-box"></div>' +
+          '<h3 style="margin:18px 0 6px">' + esc(T("signsHead")) + "</h3>" +
           '<div class="dq-gallery">' + cards + "</div>" +
           (qcount ? '<p class="center" style="margin-top:18px">' +
              '<button class="btn btn-green dq-prac" id="dq-prac">' + esc(T("practiceThis")) +
              " (" + esc(T("qCount", qcount)) + ")</button></p>" : "") +
-        "</section>" +
-        '<div id="dq-prac-box"></div>';
+        "</section>";
       Array.prototype.forEach.call(host.querySelectorAll(".dq-prac"), function (pb) {
         pb.onclick = function () {
           practice(el("#dq-prac-box"), bySec("signs").filter(function (q) {
@@ -628,15 +633,21 @@
       });
       var t = topics.filter(function (x) { return x.id === id; })[0];
       var list = byTopic(id);
+      /* 30 Nov 2026: the chapter's quiz comes first, right under its name, and
+         the questions to study come after it. It used to sit under all sixteen
+         closed questions, so a visitor had to scroll past the whole list to
+         find it ("why is the Part 2 test all the way down"). */
       el("#dq-cat").innerHTML =
-        '<section class="panel">' +
+        '<section class="panel dq-chap-h">' +
           "<h2>" + esc(L(t)) + "</h2>" +
-          '<p class="muted">' + esc(T("qCount", list.length)) + " · " + esc(T("noTimer")) + "</p>" +
-          '<p><button class="btn btn-green" id="dq-go">' + esc(T("practiseChap", list.length)) + "</button></p>" +
-          '<p class="muted" style="font-size:14px">' + esc(T("studyBelow")) + "</p>" +
-          '<div id="dq-learn"></div>' +
+          '<p class="muted" style="margin:0">' + esc(T("qCount", list.length)) + " · " + esc(T("noTimer")) + "</p>" +
         "</section>" +
-        '<div id="dq-prac-box"></div>';
+        '<div id="dq-prac-box"></div>' +
+        '<section class="panel">' +
+          "<h3>" + esc(T("studyHead", list.length)) + "</h3>" +
+          '<p class="muted" style="font-size:14px">' + esc(T("studyTap")) + "</p>" +
+          '<div id="dq-learn"></div>' +
+        "</section>";
       el("#dq-learn").innerHTML = list.map(function (q, i) {
         var opts = qOpts(q);
         return "<details class=\"dq-learn\"><summary>" + (i + 1) + ". " + esc(qText(q)) +
@@ -644,7 +655,6 @@
           "</strong></p><div class=\"explain\">" + esc(qExpl(q)) + "</div></details>";
       }).join("");
       practice(el("#dq-prac-box"), list, true);
-      el("#dq-go").onclick = function () { jump(); };
       window.scrollTo(0, 0);
     }
 
