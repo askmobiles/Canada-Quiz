@@ -1,33 +1,11 @@
-# Files that live in this folder but must NEVER reach GitHub.
-#
-# This folder is the repository. Anything committed here is published twice:
-# to a PUBLIC repo, and to canada-quiz.com itself, because GitHub Pages serves
-# the repo. So "private" here means "listed below" — nothing else.
-#
-# _private/   plans, notes, session history, standing instructions. The owner's
-#             working material. The repo carries the site and nothing else.
-# _to_delete/ files moved aside for deletion; the bridge cannot delete directly
-# _upd/       staging area for an update being prepared
-# *.zip       the delivery zips — the site is already here, unzipped
+# Local working folders and files that are not part of the website.
 _private/
 _to_delete/
 _upd/
 *.zip
 __pycache__/
 *.pyc
-
-# Notes and documentation stay OUT of the public repository.
-# The site and the code that builds it, nothing else.
 *.md
-
-# packaged output, never committed
 build/
-
-# The build tools live in the private folder, never here.
 tools/
-
-# A sync folder may drop sample files into a directory whose name ends in
-# "outputs". Matched by pattern rather than by name, so this file names no
-# tool: the repository is public, and a public file should not describe the
-# owner's setup.
 *outputs/

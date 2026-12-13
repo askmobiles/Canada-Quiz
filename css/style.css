@@ -1599,8 +1599,7 @@ h2[id],h3[id]{scroll-margin-top:84px}
   #start-screen>p:has(>.pill),.kid-top>p:has(>.pill){display:none}
   #start-screen>div[style*="font-size:46px"]{font-size:30px!important}
 }
-/* Answers look like a test paper (29 Nov 2026, owner's example from the Learn
-   site): every answer gets a letter A, B, C, D in a circle, so a child or a
+/* Answers look like a test paper: every answer gets a letter A, B, C, D in a circle, so a child or a
    second-language reader can say "it's B" and read-aloud can name it. After
    answering, the right one turns green with a tick and a wrong pick turns red. */
 .options{counter-reset:opt}

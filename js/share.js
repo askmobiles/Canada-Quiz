@@ -1,6 +1,6 @@
 /* canada-quiz.com — the Share button.
  *
- * Asked for 28 September 2026. The site already had the receiving half — the
+ * The site already had the receiving half — the
  * cards in images/social/ that make a pasted link look like something — but
  * nothing on the page ever invited anyone to send a link. The cards only helped
  * people who thought to copy the address out of the bar themselves.
