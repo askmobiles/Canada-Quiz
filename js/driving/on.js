@@ -2025,12 +2025,12 @@ window.CQ_DRIVE_Q = [];
   c:1 },
 
 { id:"rd5", sec:"rules", topic:"sharing",
-  en:{ q:"You are on a highway and an emergency vehicle or tow truck is stopped ahead with its lights flashing. What does the law require?",
+  en:{ q:"From January 1, 2027, a road-maintenance truck is stopped on the shoulder of a highway with its amber lights flashing. What does the law require?",
        a:["Stop completely","Sound your horn as you pass","Slow down, and move over a lane if the road has more than one lane your way","Nothing, it is only a courtesy"],
-       e:"Ontario's move over rule protects roadside workers. Slow down and change lanes to leave them a buffer whenever a second lane is available." },
-  fr:{ q:"Sur une autoroute, un véhicule d'urgence ou une dépanneuse est arrêté devant, gyrophares allumés. Qu'exige la loi ?",
+       e:"From January 1, 2027, Ontario's slow down and move over rule also covers work vehicles stopped with amber lights flashing, not only emergency vehicles and tow trucks. It does not apply inside a signed construction zone that has its own speed limit." },
+  fr:{ q:"À partir du 1er janvier 2027, un camion d'entretien des routes est arrêté sur l'accotement d'une autoroute, feux jaunes clignotants. Qu'exige la loi ?",
        a:["Vous arrêter complètement","Klaxonner en passant","Ralentir et changer de voie si la route compte plus d'une voie dans votre sens","Rien, c'est seulement une politesse"],
-       e:"La règle ontarienne du changement de voie protège les travailleurs en bordure de route. Ralentissez et changez de voie pour leur laisser une marge chaque fois qu'une deuxième voie est offerte." },
+       e:"À partir du 1er janvier 2027, la règle ontarienne « ralentir et changer de voie » s'applique aussi aux véhicules de travail arrêtés avec leurs feux jaunes clignotants, et pas seulement aux véhicules d'urgence et aux dépanneuses. Elle ne s'applique pas dans une zone de construction signalée qui a sa propre limite de vitesse." },
   c:2 },
 
 { id:"rd6", sec:"rules", topic:"sharing",
