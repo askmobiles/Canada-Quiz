@@ -143,7 +143,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 <main class="container">
   <!--cq-drvtabs-->
   <nav class="drv-tabs" aria-label="Pages for this test">
-    <style>.drv-tabs{margin:22px 0 14px}.drv-tabs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.drv-tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-decoration:none!important}.drv-tabs a:hover{border-color:var(--red);text-decoration:none}.drv-tabs a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}@media (max-width:560px){.drv-tabs ul{gap:6px}.drv-tabs a{padding:8px 11px;font-size:14px}}</style>
+    <style>.drv-tabs{margin:22px 0 14px}.drv-tabs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.drv-tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-decoration:none!important}.drv-tabs a:hover{border-color:var(--red);text-decoration:none}.drv-tabs a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}@media (max-width:560px){.drv-tabs{margin:10px -18px 8px;position:relative}.drv-tabs ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:6px;padding:2px 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.drv-tabs ul::-webkit-scrollbar{display:none}.drv-tabs li{flex:0 0 auto}.drv-tabs a{min-height:40px;padding:7px 12px;font-size:14px;white-space:nowrap}main>.hero{padding:6px 2px 2px}main>.hero h1{font-size:24px;margin:0 0 6px}main>.hero p{font-size:15.5px;line-height:1.45;margin:0 auto 6px}main>.panel{padding:14px}main>.panel>h2:first-child{font-size:19px;margin:0 0 10px}main>.panel.center>h1{font-size:23px;margin:0 0 6px}main>.panel.center>h1+p.muted{display:none}.ra-btn{min-height:36px!important;padding:6px 12px!important;font-size:14px!important}}main:has(#drive-mock)>.panel.center>h1+p.muted{display:none}#drive-mock>.panel:has(#dq-go)>h2,#drive-mock>.panel:has(#dq-go)>div[style*='font-size:46px']{display:none}@media (min-width:561px){main>.hero{padding:16px 18px 4px}main>.hero h1{font-size:32px;margin:0 0 6px}main>.hero p{margin:0 auto 6px}main>.panel>h2:first-child{margin-top:0}}@media (max-width:700px){.tv-btn,.fs-btn{display:none!important}}</style>
     <ul>
       <li><a href="ontario-g1-practice-test.html" aria-current="page"><span aria-hidden="true">✏️</span><span>Practice</span></a></li>
       <li><a href="ontario-g1-road-signs.html"><span aria-hidden="true">🛑</span><span>Part 1: Signs</span></a></li>
@@ -151,6 +151,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
       <li><a href="ontario-g1-mock-test.html"><span aria-hidden="true">⏱️</span><span>Full test</span></a></li>
       <li><a href="ontario-g1-study-guide.html"><span aria-hidden="true">📖</span><span>Study guide</span></a></li>
     </ul>
+    <script>(function(){var u=document.querySelector('.drv-tabs ul'),a=u&&u.querySelector('[aria-current]');if(u&&a&&u.scrollWidth>u.clientWidth)u.scrollLeft=Math.max(0,a.offsetLeft-18);})();</script>
   </nav>
   <!--/cq-drvtabs-->
 
@@ -201,7 +202,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
     <h2>What the real G1 test looks like</h2>
     <p><strong>You need 80 percent to pass.</strong> That is the number to aim at, it is DriveTest's own, and it is the one thing worth memorising before you go. On a section of twenty questions, 80 percent is sixteen right, so our mock test asks for sixteen out of twenty in each half.</p>
     <p>The test is split into sections, normally one on road signs and one on the rules of the road, and they are marked separately. If you fail, you rewrite only the sections you failed, not the whole test. That is why this site keeps signs and rules as two study pages.</p>
-    <p>Two other things DriveTest states. The real test is <strong>not timed</strong>, so take as long as you need; most people finish in twenty to thirty minutes. And the number of questions is not published anywhere we could find, which is why you will not see one stated on this site even though almost every other practice site states one. Our mock runs forty questions against a 30-minute clock because practising under a little pressure helps, not because the real test does.</p>
+    <p>Two other things DriveTest states. The real test is <strong>not timed</strong>, so take as long as you need; most people finish in twenty to thirty minutes. And the number of questions is not published anywhere we could find, which is why you will not see one stated on this site even though almost every other practice site states one. Our mock runs forty questions, and its 30-minute timer is optional: switch it on only if you want to practise under a little pressure.</p>
     <p>You take the test at a DriveTest centre, with an eye test and your identification, and no appointment is needed. Once you pass, you hold the G1 licence for twelve months before your first road test, or eight months if you finish an approved driving course.</p>
   </section>
 
@@ -295,14 +296,14 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 <details class="pd-fold">
   <summary><span class="pd-sum">About this page</span></summary>
   <div class="pd-body">
-  <p>This page is the starting point for our free Ontario G1 practice. From here you can sit a full timed mock test, study every road sign group by group, work through the rules of the road chapter by chapter, or read the study guide straight through. Everything is free, and nothing on any of these pages asks you for an account.</p>
+  <p>This page is the starting point for our free Ontario G1 practice. From here you can sit a full mock test, study every road sign group by group, work through the rules of the road chapter by chapter, or read the study guide straight through. Everything is free, and nothing on any of these pages asks you for an account.</p>
   <p>The G1 is the first of Ontario's three licence levels. You can apply from the age of sixteen, and the visit to the DriveTest centre includes an eye test and a check of your identification as well as the knowledge test itself. Ontario runs its tests in English or in French, and so does this site.</p>
   <p>A G1 licence comes with rules attached, and they matter as much as the test. Ontario expects a zero blood alcohol level, a fully licensed driver of at least four years' experience beside you in the front seat, no driving between midnight and five in the morning, no 400-series highways or high-speed expressways, and a working seatbelt for every passenger. One exception applies: with a certified driving instructor beside you, you may drive on any road, including 400-series highways. Every other rule still applies. This is unofficial practice with no connection to the Ministry of Transportation or to DriveTest; the free Official MTO Driver's Handbook remains the book to study.</p>
   <h2>What you'll find here</h2>
   <ul>
     <li>An opening panel sets out what is known about the real G1 knowledge test, and says plainly which parts Ontario does not publish.</li>
     <li>The Part 1 / Part 2 box sends you to the road signs page (Part 1), the rules of the road page (Part 2) and the full practice test with both parts.</li>
-    <li>The full practice test is our own format: twenty sign questions, twenty rules questions, a thirty-minute clock and each part scored on its own.</li>
+    <li>The full practice test is our own format: twenty sign questions, twenty rules questions, each part scored on its own, and an optional thirty-minute practice timer.</li>
     <li>The road signs page groups the signs by type, each drawn with its name and its meaning, and has its own Part 1 test.</li>
     <li>The rules page follows the handbook's own order: licensing, safe driving, sharing the road, driving conditions, penalties and more, and has its own Part 2 test.</li>
     <li>A sample of questions from the bank appears further down with the answers explained, and a closing section gives advice on passing the first time.</li>
@@ -333,7 +334,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
   <h3>Can I take the Ontario G1 test in French?</h3>
   <p>Yes. DriveTest offers its knowledge tests in French and English, and in some cases in other languages. The official handbook is published in French as the Guide officiel de l'automobiliste, and this site's Ontario pages are written in French as well, not machine-translated from English.</p>
   <h2>More to explore</h2>
-  <p class="pd-rel"><a href="ontario-g1-mock-test.html">Sit the full timed Ontario G1 mock test</a> · <a href="ontario-g1-road-signs.html">Study every Ontario road sign group by group</a> · <a href="ontario-g1-rules-of-the-road.html">Work through the Ontario rules chapter by chapter</a> · <a href="ontario-g1-study-guide.html">Read the G1 study guide straight through</a> · <a href="driving-test.html">See every province we cover on the driving test hub</a></p>
+  <p class="pd-rel"><a href="ontario-g1-mock-test.html">Sit the full Ontario G1 mock test</a> · <a href="ontario-g1-road-signs.html">Study every Ontario road sign group by group</a> · <a href="ontario-g1-rules-of-the-road.html">Work through the Ontario rules chapter by chapter</a> · <a href="ontario-g1-study-guide.html">Read the G1 study guide straight through</a> · <a href="driving-test.html">See every province we cover on the driving test hub</a></p>
   </div>
 </details>
 </section>
@@ -353,13 +354,13 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 </footer>
 
   <script src="js/driving/signs.js?v=5b33a1d4"></script>
-  <script src="js/driving/on.js?v=ffa51bb3"></script>
-  <script src="js/driving-engine.js?v=80d287f0"></script>
+  <script src="js/driving/on.js?v=f6fec04d"></script>
+  <script src="js/driving-engine.js?v=610535c0"></script>
   <script>
     CQDrive.quickPractice("#drive-quick", 10);
   </script>
   <script src="js/game-fullscreen.js?v=c2a9eafb" defer></script>
-  <script src="js/site.js?v=299138c6"></script>
+  <script src="js/site.js?v=52303a1e"></script>
   <script src="js/analytics.js?v=065edc09"></script>
   <script src="js/ads.js?v=00e703ff" defer></script>
   <script src="js/pwa.js?v=cb9b3ff7" defer></script>

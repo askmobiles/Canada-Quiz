@@ -143,7 +143,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 <main class="container">
   <!--cq-drvtabs-->
   <nav class="drv-tabs" aria-label="Pages pour cet examen">
-    <style>.drv-tabs{margin:22px 0 14px}.drv-tabs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.drv-tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-decoration:none!important}.drv-tabs a:hover{border-color:var(--red);text-decoration:none}.drv-tabs a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}@media (max-width:560px){.drv-tabs ul{gap:6px}.drv-tabs a{padding:8px 11px;font-size:14px}}</style>
+    <style>.drv-tabs{margin:22px 0 14px}.drv-tabs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.drv-tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-decoration:none!important}.drv-tabs a:hover{border-color:var(--red);text-decoration:none}.drv-tabs a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}@media (max-width:560px){.drv-tabs{margin:10px -18px 8px;position:relative}.drv-tabs ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:6px;padding:2px 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.drv-tabs ul::-webkit-scrollbar{display:none}.drv-tabs li{flex:0 0 auto}.drv-tabs a{min-height:40px;padding:7px 12px;font-size:14px;white-space:nowrap}main>.hero{padding:6px 2px 2px}main>.hero h1{font-size:24px;margin:0 0 6px}main>.hero p{font-size:15.5px;line-height:1.45;margin:0 auto 6px}main>.panel{padding:14px}main>.panel>h2:first-child{font-size:19px;margin:0 0 10px}main>.panel.center>h1{font-size:23px;margin:0 0 6px}main>.panel.center>h1+p.muted{display:none}.ra-btn{min-height:36px!important;padding:6px 12px!important;font-size:14px!important}}main:has(#drive-mock)>.panel.center>h1+p.muted{display:none}#drive-mock>.panel:has(#dq-go)>h2,#drive-mock>.panel:has(#dq-go)>div[style*='font-size:46px']{display:none}@media (min-width:561px){main>.hero{padding:16px 18px 4px}main>.hero h1{font-size:32px;margin:0 0 6px}main>.hero p{margin:0 auto 6px}main>.panel>h2:first-child{margin-top:0}}@media (max-width:700px){.tv-btn,.fs-btn{display:none!important}}</style>
     <ul>
       <li><a href="ontario-g1-practice-test.html"><span aria-hidden="true">✏️</span><span>Pratique</span></a></li>
       <li><a href="ontario-g1-road-signs.html"><span aria-hidden="true">🛑</span><span>Partie 1 : panneaux</span></a></li>
@@ -151,6 +151,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
       <li><a href="ontario-g1-mock-test.html"><span aria-hidden="true">⏱️</span><span>Examen complet</span></a></li>
       <li><a href="ontario-g1-study-guide.html"><span aria-hidden="true">📖</span><span>Guide d'étude</span></a></li>
     </ul>
+    <script>(function(){var u=document.querySelector('.drv-tabs ul'),a=u&&u.querySelector('[aria-current]');if(u&&a&&u.scrollWidth>u.clientWidth)u.scrollLeft=Math.max(0,a.offsetLeft-18);})();</script>
   </nav>
   <!--/cq-drvtabs-->
 
@@ -159,6 +160,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
     <p class="muted" style="max-width:640px;margin:0 auto">
       La moitié « code de la route » de l'examen G1, chapitre par chapitre. Ouvrez une question pour voir la réponse et une courte explication, puis pratiquez le chapitre au complet. Sans chronomètre.</p>
   </section>
+  <div id="drive-rules"></div>
   <!--cq-g1parts-->
   <section class="panel g1-parts" aria-labelledby="g1PartsH">
     <style>.g1-parts{border-left:6px solid var(--green)}.g1-parts h2{margin-top:0}.g1-parts .g1-btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}.g1-parts .g1-here{opacity:.55;pointer-events:none}</style>
@@ -169,7 +171,6 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 
   <div class="ad-slot"><span class="ad-label">Publicité</span></div>
 
-  <div id="drive-rules"></div>
 
   <section class="panel">
     <h2>Les chiffres à retenir</h2>
@@ -884,7 +885,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
   <h3>Puis-je passer l'examen G1 de l'Ontario en français ?</h3>
   <p>Oui. Test au Volant offre ses examens théoriques en français et en anglais, et dans d'autres langues dans certains cas. Le guide officiel est publié en français sous le titre Guide officiel de l'automobiliste, et les pages ontariennes de ce site sont rédigées en français, non traduites automatiquement de l'anglais.</p>
   <h2>À découvrir aussi</h2>
-  <p class="pd-rel"><a href="ontario-g1-mock-test.html">Mettez les règles à l'épreuve dans le vrai format de trente minutes</a> · <a href="ontario-g1-road-signs.html">Apprenez les images de panneaux qui forment l'autre moitié de l'examen</a> · <a href="how-to-get-a-drivers-licence-in-canada.html">Suivez le parcours de l'apprenti conducteur au permis complet au Canada</a> · <a href="driving-test.html">Voyez quelles autres pratiques de conduite le site propose</a></p>
+  <p class="pd-rel"><a href="ontario-g1-mock-test.html">Mettez les règles à l'épreuve dans l'examen complet</a> · <a href="ontario-g1-road-signs.html">Apprenez les images de panneaux qui forment l'autre moitié de l'examen</a> · <a href="how-to-get-a-drivers-licence-in-canada.html">Suivez le parcours de l'apprenti conducteur au permis complet au Canada</a> · <a href="driving-test.html">Voyez quelles autres pratiques de conduite le site propose</a></p>
   </div>
 </details>
 </section>
@@ -904,12 +905,12 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 </footer>
 
 <script src="../js/driving/signs.js?v=5b33a1d4"></script>
-<script src="../js/driving/on.js?v=ffa51bb3"></script>
-<script src="../js/driving-engine.js?v=80d287f0"></script>
+<script src="../js/driving/on.js?v=f6fec04d"></script>
+<script src="../js/driving-engine.js?v=610535c0"></script>
 <script>CQDrive.studyRules("#drive-rules");</script>
 
   <script src="../js/game-fullscreen.js?v=c2a9eafb" defer></script>
-  <script src="../js/site.js?v=299138c6"></script>
+  <script src="../js/site.js?v=52303a1e"></script>
   <script src="../js/analytics.js?v=065edc09"></script>
   <script src="../js/ads.js?v=00e703ff" defer></script>
   <script src="../js/pwa.js?v=cb9b3ff7" defer></script>

@@ -238,7 +238,7 @@
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
-  var FRVER = {core:"c6136b0a",gk:"79d96ca8",cit:"f7890616",fun:"d810fd57",drive:"c7878b9f",kids:"71e99c45"};
+  var FRVER = {core:"c6136b0a",gk:"79d96ca8",cit:"f7890616",fun:"d810fd57",drive:"2a492141",kids:"71e99c45"};
   function loadFrench(done) {
     /* The dictionary is split into chunks by tools/split_fr.py. Every French
        page needs "core" (the header, footer and UI strings site.js injects);

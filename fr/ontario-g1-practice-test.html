@@ -143,7 +143,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 <main class="container">
   <!--cq-drvtabs-->
   <nav class="drv-tabs" aria-label="Pages pour cet examen">
-    <style>.drv-tabs{margin:22px 0 14px}.drv-tabs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.drv-tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-decoration:none!important}.drv-tabs a:hover{border-color:var(--red);text-decoration:none}.drv-tabs a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}@media (max-width:560px){.drv-tabs ul{gap:6px}.drv-tabs a{padding:8px 11px;font-size:14px}}</style>
+    <style>.drv-tabs{margin:22px 0 14px}.drv-tabs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.drv-tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-decoration:none!important}.drv-tabs a:hover{border-color:var(--red);text-decoration:none}.drv-tabs a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}@media (max-width:560px){.drv-tabs{margin:10px -18px 8px;position:relative}.drv-tabs ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:6px;padding:2px 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.drv-tabs ul::-webkit-scrollbar{display:none}.drv-tabs li{flex:0 0 auto}.drv-tabs a{min-height:40px;padding:7px 12px;font-size:14px;white-space:nowrap}main>.hero{padding:6px 2px 2px}main>.hero h1{font-size:24px;margin:0 0 6px}main>.hero p{font-size:15.5px;line-height:1.45;margin:0 auto 6px}main>.panel{padding:14px}main>.panel>h2:first-child{font-size:19px;margin:0 0 10px}main>.panel.center>h1{font-size:23px;margin:0 0 6px}main>.panel.center>h1+p.muted{display:none}.ra-btn{min-height:36px!important;padding:6px 12px!important;font-size:14px!important}}main:has(#drive-mock)>.panel.center>h1+p.muted{display:none}#drive-mock>.panel:has(#dq-go)>h2,#drive-mock>.panel:has(#dq-go)>div[style*='font-size:46px']{display:none}@media (min-width:561px){main>.hero{padding:16px 18px 4px}main>.hero h1{font-size:32px;margin:0 0 6px}main>.hero p{margin:0 auto 6px}main>.panel>h2:first-child{margin-top:0}}@media (max-width:700px){.tv-btn,.fs-btn{display:none!important}}</style>
     <ul>
       <li><a href="ontario-g1-practice-test.html" aria-current="page"><span aria-hidden="true">✏️</span><span>Pratique</span></a></li>
       <li><a href="ontario-g1-road-signs.html"><span aria-hidden="true">🛑</span><span>Partie 1 : panneaux</span></a></li>
@@ -151,6 +151,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
       <li><a href="ontario-g1-mock-test.html"><span aria-hidden="true">⏱️</span><span>Examen complet</span></a></li>
       <li><a href="ontario-g1-study-guide.html"><span aria-hidden="true">📖</span><span>Guide d'étude</span></a></li>
     </ul>
+    <script>(function(){var u=document.querySelector('.drv-tabs ul'),a=u&&u.querySelector('[aria-current]');if(u&&a&&u.scrollWidth>u.clientWidth)u.scrollLeft=Math.max(0,a.offsetLeft-18);})();</script>
   </nav>
   <!--/cq-drvtabs-->
 
@@ -201,7 +202,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
     <h2>À quoi ressemble le vrai examen G1</h2>
     <p><strong>Il vous faut 80 pour cent pour réussir.</strong> C'est le chiffre à viser, il vient de DriveTest, et c'est la seule chose qui vaut vraiment la peine d'être retenue avant de vous présenter. Sur une section de vingt questions, 80 pour cent veut dire seize bonnes réponses : notre examen blanc demande donc seize sur vingt dans chaque moitié.</p>
     <p>L'examen est divisé en sections, normalement une sur les panneaux routiers et une sur le code de la route, et elles sont corrigées séparément. Si vous échouez, vous reprenez seulement les sections échouées, pas l'examen au complet. C'est pour cette raison que ce site garde les panneaux et le code comme deux pages d'étude distinctes.</p>
-    <p>Deux autres points que DriveTest précise. Le vrai examen <strong>n'est pas chronométré</strong>, alors prenez tout le temps qu'il vous faut ; la plupart des gens terminent en vingt à trente minutes. Et le nombre de questions n'est publié nulle part où nous avons pu le vérifier, ce qui explique pourquoi vous n'en verrez aucun d'annoncé sur ce site, même si presque tous les autres sites de pratique en annoncent un. Notre examen blanc pose quarante questions avec un chronomètre de 30 minutes parce que s'exercer sous un peu de pression aide, pas parce que le vrai examen le fait.</p>
+    <p>Deux autres points que DriveTest précise. Le vrai examen <strong>n'est pas chronométré</strong>, alors prenez tout le temps qu'il vous faut ; la plupart des gens terminent en vingt à trente minutes. Et le nombre de questions n'est publié nulle part où nous avons pu le vérifier, ce qui explique pourquoi vous n'en verrez aucun d'annoncé sur ce site, même si presque tous les autres sites de pratique en annoncent un. Notre examen blanc pose quarante questions, et sa minuterie de 30 minutes est facultative : activez-la seulement si vous voulez vous exercer sous un peu de pression.</p>
     <p>Vous passez l'examen dans un centre DriveTest, avec un examen de la vue et vos pièces d'identité, et aucun rendez-vous n'est nécessaire. Une fois réussi, vous détenez le permis G1 pendant douze mois avant votre premier examen pratique, ou huit mois si vous suivez un cours de conduite reconnu.</p>
   </section>
 
@@ -295,14 +296,14 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 <details class="pd-fold">
   <summary><span class="pd-sum">À propos de cette page</span></summary>
   <div class="pd-body">
-  <p>Cette page est le point de départ de notre pratique gratuite pour le G1 de l'Ontario. D'ici, vous pouvez passer un examen blanc chronométré complet, étudier chaque panneau routier groupe par groupe, parcourir le code de la route chapitre par chapitre, ou lire le guide d'étude d'un bout à l'autre. Tout est gratuit, et aucune de ces pages ne vous demande de compte.</p>
+  <p>Cette page est le point de départ de notre pratique gratuite pour le G1 de l'Ontario. D'ici, vous pouvez passer un examen blanc complet, étudier chaque panneau routier groupe par groupe, parcourir le code de la route chapitre par chapitre, ou lire le guide d'étude d'un bout à l'autre. Tout est gratuit, et aucune de ces pages ne vous demande de compte.</p>
   <p>Le G1 est le premier des trois niveaux de permis en Ontario. Vous pouvez faire la demande dès seize ans, et la visite au centre DriveTest comprend un examen de la vue et une vérification de vos pièces d'identité en plus de l'examen théorique lui-même. L'Ontario fait passer ses examens en anglais ou en français, et ce site aussi.</p>
   <p>Le permis G1 s'accompagne de règles, et elles comptent autant que l'examen. L'Ontario exige un taux d'alcoolémie nul, la présence à vos côtés, sur le siège avant, d'un conducteur pleinement autorisé possédant au moins quatre ans d'expérience, aucune conduite entre minuit et cinq heures du matin, aucune autoroute de la série 400 ni voie rapide, et une ceinture de sécurité en bon état pour chaque passager. Une seule exception : avec un moniteur de conduite agréé à vos côtés, vous pouvez circuler sur toutes les routes, y compris les autoroutes de la série 400. Toutes les autres règles s'appliquent toujours. Il s'agit d'une pratique non officielle, sans aucun lien avec le ministère des Transports ni avec DriveTest ; le guide gratuit Official MTO Driver's Handbook reste l'ouvrage à étudier.</p>
   <h2>Ce que vous trouverez ici</h2>
   <ul>
     <li>Un premier panneau expose ce que l'on sait du véritable examen théorique G1, et indique clairement les éléments que l'Ontario ne publie pas.</li>
     <li>L'encadré Partie 1 / Partie 2 vous mène à la page des panneaux (partie 1), à la page du code de la route (partie 2) et à l'examen complet avec les deux parties.</li>
-    <li>L'examen complet suit notre propre format : vingt questions sur les panneaux, vingt sur les règles, un chronomètre de trente minutes et chaque partie notée séparément.</li>
+    <li>L'examen complet suit notre propre format : vingt questions sur les panneaux, vingt sur les règles, chaque partie notée séparément, et une minuterie de pratique de trente minutes facultative.</li>
     <li>La page des panneaux les regroupe par type, chacun dessiné avec son nom et sa signification, et propose son propre test de la partie 1.</li>
     <li>La page du code de la route suit l'ordre même du guide : permis, conduite sécuritaire, partage de la route, conditions de conduite, sanctions et le reste, et propose son propre test de la partie 2.</li>
     <li>Un échantillon de questions tirées de la banque apparaît plus bas, avec les réponses expliquées, et une section finale donne des conseils pour réussir du premier coup.</li>
@@ -333,7 +334,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
   <h3>Puis-je passer l'examen G1 de l'Ontario en français ?</h3>
   <p>Oui. Test au Volant offre ses examens théoriques en français et en anglais, et dans d'autres langues dans certains cas. Le guide officiel est publié en français sous le titre Guide officiel de l'automobiliste, et les pages ontariennes de ce site sont rédigées en français, non traduites automatiquement de l'anglais.</p>
   <h2>À découvrir aussi</h2>
-  <p class="pd-rel"><a href="ontario-g1-mock-test.html">Passez l'examen blanc chronométré complet du G1 de l'Ontario</a> · <a href="ontario-g1-road-signs.html">Étudiez chaque panneau routier de l'Ontario groupe par groupe</a> · <a href="ontario-g1-rules-of-the-road.html">Parcourez le code de la route ontarien chapitre par chapitre</a> · <a href="ontario-g1-study-guide.html">Lisez le guide d'étude du G1 d'un bout à l'autre</a> · <a href="driving-test.html">Voyez toutes les provinces couvertes sur la page des examens de conduite</a></p>
+  <p class="pd-rel"><a href="ontario-g1-mock-test.html">Passez l'examen blanc complet du G1 de l'Ontario</a> · <a href="ontario-g1-road-signs.html">Étudiez chaque panneau routier de l'Ontario groupe par groupe</a> · <a href="ontario-g1-rules-of-the-road.html">Parcourez le code de la route ontarien chapitre par chapitre</a> · <a href="ontario-g1-study-guide.html">Lisez le guide d'étude du G1 d'un bout à l'autre</a> · <a href="driving-test.html">Voyez toutes les provinces couvertes sur la page des examens de conduite</a></p>
   </div>
 </details>
 </section>
@@ -353,13 +354,13 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 </footer>
 
   <script src="../js/driving/signs.js?v=5b33a1d4"></script>
-  <script src="../js/driving/on.js?v=ffa51bb3"></script>
-  <script src="../js/driving-engine.js?v=80d287f0"></script>
+  <script src="../js/driving/on.js?v=f6fec04d"></script>
+  <script src="../js/driving-engine.js?v=610535c0"></script>
   <script>
     CQDrive.quickPractice("#drive-quick", 10);
   </script>
   <script src="../js/game-fullscreen.js?v=c2a9eafb" defer></script>
-  <script src="../js/site.js?v=299138c6"></script>
+  <script src="../js/site.js?v=52303a1e"></script>
   <script src="../js/analytics.js?v=065edc09"></script>
   <script src="../js/ads.js?v=00e703ff" defer></script>
   <script src="../js/pwa.js?v=cb9b3ff7" defer></script>

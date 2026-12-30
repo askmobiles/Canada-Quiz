@@ -32,6 +32,9 @@
      --------------------------------------------------------------- */
   var S = {
     startTest:    { en: "Start the practice test",     fr: "Commencer le test pratique" },
+    closeQuiz:    { en: "Close",                       fr: "Fermer" },
+    noLimit:      { en: "No time limit",               fr: "Aucune limite de temps" },
+    practiceTimer:{ en: "Use a %1-minute practice timer", fr: "Utiliser une minuterie de pratique de %1 minutes" },
     tryAgain:     { en: "Try again",                   fr: "Réessayer" },
     next:         { en: "Next question →",             fr: "Question suivante →" },
     seeResult:    { en: "See my result →",             fr: "Voir mon résultat →" },
@@ -284,7 +287,7 @@
         '<p class="center" style="margin:12px 0 0">' +
           '<button class="btn btn-ghost" id="dq-miss-back">' + esc(T("missDone")) + "</button></p>";
       box.querySelector("#dq-miss-back").onclick = function () { paintStrip(box); };
-      practice(box.querySelector("#dq-miss-run"), list, true, list);
+      practice(box.querySelector("#dq-miss-run"), list, true, list, true);
     };
     box.querySelector("#dq-miss-clr").onclick = function () {
       if (!window.confirm(T("missClearAsk"))) return;
@@ -321,6 +324,10 @@
     var ALLQ = P.sections.reduce(function (n, s) { return n + s.ask; }, 0);
     var MINUTES = only ? Math.max(10, Math.round(P.minutes * SECS[0].ask / ALLQ)) : P.minutes;
     var OVERALL = only ? 0 : P.overallPass;
+    /* P.untimed: the real test has no time limit (Ontario: DriveTest, "not
+       timed"). The practice timer is then a choice, off unless ticked, and the
+       clock counts the time taken instead of counting down (31 Dec 2026). */
+    var UNTIMED = !!P.untimed, timed = !UNTIMED, used = 0;
 
     var qs = [], cur = 0, answered = false, picked = -1, left = 0, tick = null;
 
@@ -350,10 +357,13 @@
           "<p>" + SECS.map(function (s) {
               return '<span class="pill">' + esc(L(s.name)) + ": " + s.ask + "</span>";
             }).join(" &nbsp; ") +
-            ' &nbsp; <span class="pill">' + MINUTES + " min</span></p>" +
+            ' &nbsp; <span class="pill">' + (UNTIMED ? esc(T("noLimit")) : MINUTES + " min") + "</span></p>" +
           '<p class="muted" style="max-width:620px;margin:8px auto 0">' +
             esc(OVERALL ? T("overallRule", OVERALL, total())
                               : (only ? T("sectionRule", SECS[0].pass, SECS[0].ask) : T("bothNeeded"))) + "</p>" +
+          (UNTIMED ? '<p style="margin:12px 0 0"><label style="display:inline-flex;align-items:center;gap:8px;' +
+              'cursor:pointer;font-weight:700"><input type="checkbox" id="dq-tmr" style="width:20px;height:20px">' +
+              "⏱️ " + esc(T("practiceTimer", MINUTES)) + "</label></p>" : "") +
           '<p style="margin-top:18px"><button class="btn btn-lg" id="dq-go">' +
             esc(T("startTest")) + "</button></p>" +
         "</section>";
@@ -365,7 +375,9 @@
      otherwise you could scroll past the question and read the key */
   document.body.classList.add("quiz-live");
       build(); cur = 0; answered = false;
-      left = MINUTES * 60;
+      var tb = host.querySelector("#dq-tmr");
+      timed = !UNTIMED || !!(tb && tb.checked);
+      left = MINUTES * 60; used = 0;
       host.innerHTML =
         '<section class="panel">' +
           '<div class="quiz-meta">' +
@@ -384,22 +396,26 @@
             '<button class="btn btn-ghost" id="dq-quit">' + esc(T("quit")) + "</button></div>" +
         "</section>";
       host.querySelector("#dq-next").onclick = next;
-      host.querySelector("#dq-quit").onclick = function () {
+      var quit = function () {
         if (confirm(T("quitAsk"))) {
           stopClock();
+          focusOff();
           /* quitting ends the test too, so the answers come back */
           document.body.classList.remove("quiz-live");
           screenStart();
         }
       };
+      host.querySelector("#dq-quit").onclick = quit;
       startClock();
       show();
+      focusOn(host.querySelector("section"), "dq-next", quit);
     }
 
     function startClock() {
       stopClock();
       paintClock();
       tick = setInterval(function () {
+        if (!timed) { used++; paintClock(); return; }
         left--;
         paintClock();
         if (left <= 0) { stopClock(); finish(true); }
@@ -409,9 +425,10 @@
     function paintClock() {
       var t = host.querySelector("#dq-timer");
       if (!t) return;
-      var m = Math.floor(left / 60), s = left % 60;
-      t.textContent = m + ":" + (s < 10 ? "0" : "") + s;
-      t.style.color = left <= 60 ? "var(--red-dark)" : "";
+      var v = timed ? left : used;
+      var m = Math.floor(v / 60), s = v % 60;
+      t.textContent = (timed ? "" : "⏱️ ") + m + ":" + (s < 10 ? "0" : "") + s;
+      t.style.color = (timed && left <= 60) ? "var(--red-dark)" : (timed ? "" : "var(--muted)");
     }
 
     function show() {
@@ -434,6 +451,7 @@
       var nb = host.querySelector("#dq-next");
       nb.style.display = "none";
       nb.textContent = (cur === qs.length - 1) ? T("seeResult") : T("next");
+      focusTop(host.querySelector("section"));
     }
 
     function answer(i) {
@@ -454,6 +472,7 @@
                       esc(qExpl(q));
       exp.style.display = "";
       host.querySelector("#dq-next").style.display = "";
+      focusShow(host.querySelector("section"), exp);
     }
 
     function next() {
@@ -464,6 +483,7 @@
 
     function finish(ranOut) {
   document.body.classList.remove("quiz-live");
+      focusOff();
       var per = {}, all = 0;
       SECS.forEach(function (s) { per[s.id] = 0; });
       qs.forEach(function (it) {
@@ -671,9 +691,124 @@
   }
 
   /* =========================================================================
+     FOCUS MODE (30 December 2026)
+     Once a test or a practice run is under way, the question box fills the
+     screen and nothing else on the page can move it: a thin bar at the top
+     (close, question count, progress), the question, the four answers, the
+     explanation once you have answered, and one wide Next button pinned to the
+     bottom. The Next button is always in the same place, greyed out until you
+     answer. A new question starts at the top. Close (or Esc) puts the page back.
+
+     Explicit starts (the full test, a part test, "practise this group", the
+     mistakes run) open it straight away, on any screen. The warm-up ten at the
+     top of a practice page opens it on the first answer (on computers too:
+     30 December 2026), so nobody lands on a page that is already a pop-up.
+
+     The styles are injected here rather than in css/style.css because only the
+     driving pages need them.
+     ========================================================================= */
+  var FCSS =
+    "html.dq-focus-on,html.dq-focus-on body{overflow:hidden}" +
+    "html.dq-focus-on .tv-btn,html.dq-focus-on .fs-btn{display:none!important}" +
+    ".dqf-x{display:none}" +
+    ".dq-focus{position:fixed!important;top:0;right:0;bottom:0;left:0;z-index:2000;margin:0!important;" +
+      "border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--bg)!important;" +
+      "overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 16px 132px!important}" +
+    ".dq-focus>*:not(.dqf-head):not(.dqf-foot){max-width:640px;margin-left:auto!important;margin-right:auto!important}" +
+    ".dq-focus .dqf-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;" +
+      "margin:0 -16px 16px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}" +
+    ".dq-focus .dqf-hin{flex:1;min-width:0;max-width:592px;margin:0 auto}" +
+    ".dq-focus .dqf-x{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;" +
+      "height:42px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);" +
+      "font:800 18px/1 inherit;cursor:pointer}" +
+    ".dq-focus .dqf-x:hover{border-color:var(--red)}" +
+    ".dq-focus .quiz-meta{margin:0 0 7px;gap:6px}.dq-focus .quiz-meta .pill{margin:0}" +
+    ".dq-focus .progress{margin:0;height:10px}" +
+    ".dq-focus h3{font-size:20px;line-height:1.35}" +
+    ".dq-focus .dqf-foot{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:3;" +
+      "margin:0!important;padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important;" +
+      "background:var(--card)!important;box-shadow:0 -6px 18px rgba(43,45,66,.12)!important;text-align:center}" +
+    ".dq-focus .dqf-foot button{display:block;width:100%;max-width:640px;margin:0 auto;min-height:56px;" +
+      "font-size:18px;border-radius:14px;background:#0f3b3a;color:#fff;box-shadow:none}" +
+    ".dq-focus .dqf-foot button:hover{background:#0b2d2c}" +
+    ".dq-focus .dqf-foot button[style*='none']{display:block!important;background:var(--line)!important;" +
+      "color:var(--muted)!important;pointer-events:none}";
+
+  var focused = null;
+  function focusStyle() {
+    if (document.getElementById("dqf-css")) return;
+    var st = document.createElement("style");
+    st.id = "dqf-css";
+    st.textContent = FCSS;
+    document.head.appendChild(st);
+  }
+  function focusOn(sec, nextId, onClose) {
+    if (!sec || sec.classList.contains("dq-focus")) return;
+    focusStyle();
+    var head = sec.querySelector(".dqf-head");
+    if (!head) {
+      head = document.createElement("div");
+      head.className = "dqf-head";
+      var x = document.createElement("button");
+      x.type = "button";
+      x.className = "dqf-x";
+      x.setAttribute("aria-label", T("closeQuiz"));
+      x.textContent = "✕";
+      head.appendChild(x);
+      var inner = document.createElement("div");
+      inner.className = "dqf-hin";
+      var meta = sec.querySelector(".quiz-meta"), prog = sec.querySelector(".progress");
+      if (meta) inner.appendChild(meta);
+      if (prog) inner.appendChild(prog);
+      head.appendChild(inner);
+      sec.insertBefore(head, sec.firstChild);
+    }
+    head.querySelector(".dqf-x").onclick = function () { if (onClose) onClose(); else focusOff(); };
+    var nb = sec.querySelector("#" + nextId);
+    if (nb && nb.parentNode) nb.parentNode.classList.add("dqf-foot");
+    sec.classList.add("dq-focus");
+    sec.setAttribute("role", "dialog");
+    sec.setAttribute("aria-modal", "true");
+    document.documentElement.classList.add("dq-focus-on");
+    focused = sec;
+    sec.scrollTop = 0;
+    focused.dqfClose = head.querySelector(".dqf-x").onclick;
+  }
+  function focusOff() {
+    document.documentElement.classList.remove("dq-focus-on");
+    if (focused) {
+      focused.classList.remove("dq-focus");
+      focused.removeAttribute("role");
+      focused.removeAttribute("aria-modal");
+    }
+    focused = null;
+  }
+  function focusTop(sec) {
+    if (sec && sec.classList.contains("dq-focus")) sec.scrollTop = 0;
+  }
+  /* after an answer: bring the explanation up above the Next bar, without
+     pushing the question out of sight */
+  function focusShow(sec, el) {
+    if (!sec || !el || !sec.classList.contains("dq-focus")) return;
+    var foot = sec.querySelector(".dqf-foot"), head = sec.querySelector(".dqf-head");
+    var floor = window.innerHeight - (foot ? foot.getBoundingClientRect().height : 0) - 10;
+    var r = el.getBoundingClientRect();
+    if (r.bottom <= floor) return;
+    /* never scroll the question itself out of sight */
+    var q = sec.querySelector("h3");
+    var room = (q ? q.getBoundingClientRect().top : r.top) - (head ? head.getBoundingClientRect().bottom : 0) - 10;
+    var dy = Math.min(r.bottom - floor, room);
+    if (dy <= 0) return;
+    try { sec.scrollBy({ top: dy, behavior: "smooth" }); } catch (e) { sec.scrollTop += dy; }
+  }
+  document.addEventListener("keydown", function (e) {
+    if (focused && (e.key === "Escape" || e.key === "Esc") && focused.dqfClose) focused.dqfClose();
+  });
+
+  /* =========================================================================
      Shared: an untimed practice run over any list of questions
      ========================================================================= */
-  function practice(box, list, autoOpen, pool) {
+  function practice(box, list, autoOpen, pool, focusNow) {
     if (!box || !list || !list.length) return;
     /* pool is the whole bank this ten was drawn from. Without it "try another"
        can only reshuffle the same ten, which is what it used to do. */
@@ -695,10 +830,19 @@
             '<button class="btn" id="dq-pn" style="display:none"></button></div>' +
         "</section>";
       box.querySelector("#dq-pn").onclick = function () {
+        if (!done) return;
         if (cur === qs.length - 1) { end(); return; }
         cur++; show();
       };
       show();
+      if (focusNow || !autoOpen) openFocus();
+    }
+
+    function openFocus() {
+      focusOn(box.querySelector("#dq-p"), "dq-pn", function () {
+        focusOff();
+        box.setAttribute("data-dqf-no", "1");     /* closed on purpose: stay on the page */
+      });
     }
 
     function show() {
@@ -723,6 +867,7 @@
       var n = box.querySelector("#dq-pn");
       n.style.display = "none";
       n.textContent = (cur === qs.length - 1) ? T("seeResult") : T("next");
+      focusTop(box.querySelector("#dq-p"));
     }
 
     function hit(i) {
@@ -748,9 +893,13 @@
       e.style.display = "";
       box.querySelector("#dq-ps").textContent = score + " / " + qs.length;
       box.querySelector("#dq-pn").style.display = "";
+      var sec = box.querySelector("#dq-p");
+      if (!sec.classList.contains("dq-focus") && !box.getAttribute("data-dqf-no")) openFocus();
+      focusShow(sec, e);
     }
 
     function end() {
+      focusOff();
       var pct = Math.round((score / qs.length) * 100);
       box.innerHTML =
         '<section class="panel center">' +

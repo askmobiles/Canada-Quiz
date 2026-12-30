@@ -2273,6 +2273,10 @@ window.CQ_PROVINCE = {
   code: "ON",
   name: { en: "Ontario", fr: "Ontario" },
   licence: "G1",
+  /* DriveTest: knowledge tests are "not timed" and typically take 20 to 30
+     minutes. The mock's 30-minute timer is therefore an optional practice
+     timer, off by default (driving-engine.js, P.untimed). */
+  untimed: true,
   minutes: 30,
   sections: [
     { id: "signs", ask: 20, pass: 16,
