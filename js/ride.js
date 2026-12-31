@@ -325,6 +325,10 @@ window.CQRide={open(o){
  /* the grade lessons keep a question as {q, opts:[{t, ok}], x} */
  cards(set){return set.map(q=>{const ids=q.opts.map((_,i)=>i),c=ids.find(i=>q.opts[i].ok),f=[c].concat(ids.filter(i=>i!==c));return{q:q.q,a:f.map(i=>q.opts[i].t),order:ids.map(i=>f.indexOf(i)),e:q.x}})}};
 
+/* The ride fills the screen by itself, so the floating Full screen and
+   Play on TV buttons are not shown on these pages. */
+document.documentElement.classList.add("cq-has-ride");
+
 /* ---------- the lesson pages ----------
    Their Quiz and Challenge tabs held one line and a button. The train waits
    there now, in the morning for the quiz and at night for the challenge. */

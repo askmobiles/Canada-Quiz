@@ -1737,3 +1737,8 @@ body:has(#szTabs) .pagedoc{max-width:none}
 #szTabs{scroll-margin-top:96px}
 #szPanePractice{border:0!important}
 @media (max-height:820px){.dq-road{height:170px}}
+.dq-poster{display:block;box-sizing:border-box;height:min(54vh,470px);min-height:330px;border-radius:16px;overflow:hidden;background:#a9dcf5;margin:0 0 18px;padding-top:100px;text-align:center;color:#17202e}
+.dq-poster.on{padding:0}
+.btn.dq-gold{background:#f4b400!important;color:#17202e!important;box-shadow:0 5px 0 #b98700}
+.btn.dq-gold:hover{background:#ffc21a!important}
+html.cq-has-ride .fs-btn,html.cq-has-ride .tv-btn{display:none!important}

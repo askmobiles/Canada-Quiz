@@ -375,6 +375,9 @@ html[data-theme="dark"] .dq-road{background:#203e4d}
 html[data-theme="dark"] #szTabs .sz-tab[aria-selected="true"]{background:#0f3b3a;border-color:#0f3b3a;color:#fff}
 html[data-theme="dark"] #szPanePractice #szPracNext{background:#0f3b3a}
 html[data-theme="dark"] #szPanePractice #szPracReset,html[data-theme="dark"] #szPanePractice .ra-btn{color:#c6cad2}
+html[data-theme="dark"] .dq-poster{background:#203e4d;color:#dae1ec}
+html[data-theme="dark"] .btn.dq-gold{background:#f4b400!important;color:#17202e!important}
+html[data-theme="dark"] .btn.dq-gold:hover{background:#ffc21a!important}
 @media(max-width:620px){html[data-theme="dark"] .cq-pairs .cq-table td{color:var(--muted)}}
 @media (max-width:899px){html[data-theme="dark"] .nav-item{border-top:1px solid rgba(52,56,70,0.22)}}
 @media (max-width:700px),(max-height:820px){html[data-theme="dark"] div.cq-stick{background:var(--card)}}

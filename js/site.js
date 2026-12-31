@@ -243,7 +243,7 @@
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
-  var FRVER = {core:"b3ef8385",gk:"c0aada8f",cit:"f1a0ce72",fun:"2c2cfa95",drive:"03453d55",kids:"0d023591",ai:"c69ed5de",body:"a9d30681",canada:"16ce77ad",earth:"84f29657",ent:"6e46da23",money:"1c9dbdc9",science:"75634d2f",world:"18bd9f2a"};
+  var FRVER = {core:"b3ef8385",gk:"c0aada8f",cit:"f1a0ce72",fun:"2c2cfa95",drive:"ddaab20a",kids:"0d023591",ai:"c69ed5de",body:"a9d30681",canada:"16ce77ad",earth:"84f29657",ent:"6e46da23",money:"1c9dbdc9",science:"75634d2f",world:"18bd9f2a"};
   function loadFrench(done) {
     /* The dictionary is split into chunks by tools/split_fr.py. Every French
        page needs "core" (the header, footer and UI strings site.js injects);

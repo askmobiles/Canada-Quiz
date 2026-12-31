@@ -32,8 +32,10 @@
      --------------------------------------------------------------- */
   var S = {
     startTest:    { en: "Start the practice test",     fr: "Commencer le test pratique" },
+    hitRoad:      { en: "Let's hit the road!",         fr: "En route !" },
+    startPrac:    { en: "Start practising",            fr: "Commencer la pratique" },
     closeQuiz:    { en: "Close",                       fr: "Fermer" },
-    fullScreen:   { en: "Full screen",                 fr: "Plein écran" },
+    keepTrip:     { en: "Continue the trip",           fr: "Continuer le voyage" },
     noLimit:      { en: "No time limit",               fr: "Aucune limite de temps" },
     practiceTimer:{ en: "Use a %1-minute practice timer", fr: "Utiliser une minuterie de pratique de %1 minutes" },
     tryAgain:     { en: "Try again",                   fr: "Réessayer" },
@@ -87,8 +89,6 @@
     showAnswer:   { en: "Show the answer",             fr: "Afficher la réponse" },
     practiceThis: { en: "Practise this section",       fr: "Pratiquer cette section" },
     practiseChap: { en: "▶ Practise this chapter (%1 questions)", fr: "▶ Pratiquer ce chapitre (%1 questions)" },
-    partTest:     { en: "📝 Part %1 test: %2", fr: "📝 Test de la partie %1 : %2" },
-    secTest:      { en: "📝 %1 test: %2", fr: "📝 Test, %1 : %2" },
     testSize:     { en: "%1 questions, %2 to pass", fr: "%1 questions, %2 pour réussir" },
     howSigns:     { en: "Take the test for this part, or pick a group of signs below to study first.",
                     fr: "Faites le test de cette partie, ou choisissez d'abord un groupe de panneaux à étudier ci-dessous." },
@@ -205,14 +205,27 @@
   }
   function pick(list, n) { return shuffle(list).slice(0, n); }
 
-  /* "Part 2 test: 20 questions, 16 to pass" on Ontario (whose pages say Part 1
-     and Part 2), "Rules of the road test: ..." everywhere else. */
-  function testLabel(id) {
-    var i = -1, sec = null;
-    P.sections.forEach(function (s, k) { if (s.id === id) { i = k; sec = s; } });
-    if (!sec) return "";
-    var size = T("testSize", sec.ask, sec.pass);
-    return P.licence === "G1" ? T("partTest", i + 1, size) : T("secTest", L(sec.name), size);
+  /* the province's own road with one big Start button. The button inside is
+     what shows if the scene cannot be drawn. */
+  function sceneStart(host, o) {
+    if (!host) return;
+    host.innerHTML = '<div class="dq-poster"><p><strong>' + esc(o.title) + "</strong></p><p>" + esc(o.text) +
+      '</p><button type="button" class="btn btn-lg dq-gold">' + esc(o.button) + "</button></div>";
+    var d = host.firstChild;
+    d.querySelector("button").onclick = o.go;
+    function draw() {
+      if (d.shadowRoot || !d.isConnected || !window.CQRide || !window.CQRoads) return;
+      d.classList.add("on");
+      window.CQRide.poster(d, { car: true, world: window.CQRoads(P.code), pos: o.pos, title: o.title,
+                                text: o.text, button: o.button, go: o.go });
+    }
+    if (window.CQRide) draw(); else window.addEventListener("load", draw, { once: true });
+  }
+  function partStart(id, pos) {
+    var sec = P.sections.filter(function (s) { return s.id === id; })[0];
+    if (!sec) return;
+    sceneStart(el("#dq-all"), { pos: pos, title: L(sec.name), text: T("testSize", sec.ask, sec.pass),
+      button: T("startTest"), go: function () { runTest(id); } });
   }
   function runTest(id) {
     var cat = el("#dq-cat");
@@ -404,7 +417,7 @@
           (UNTIMED ? '<p style="margin:12px 0 0"><label style="display:inline-flex;align-items:center;gap:8px;' +
               'cursor:pointer;font-weight:700"><input type="checkbox" id="dq-tmr" style="width:20px;height:20px">' +
               "⏱️ " + esc(T("practiceTimer", MINUTES)) + "</label></p>" : "") +
-          '<p style="margin-top:18px"><button class="btn btn-lg" id="dq-go">' +
+          '<p style="margin-top:18px"><button class="btn btn-lg dq-gold" id="dq-go">' +
             esc(T("startTest")) + "</button></p>" +
         "</section>";
       host.querySelector("#dq-go").onclick = start;
@@ -418,7 +431,7 @@
       if (!window.CQRide) { window.addEventListener("load", roadPicture, { once: true }); return; }
       if (d.shadowRoot || !window.CQRoads) return;
       d.className = "dq-road";
-      window.CQRide.poster(d, { car: true, world: window.CQRoads(P.code), pos: 4, title: L(P.name) });
+      window.CQRide.poster(d, { car: true, world: window.CQRoads(P.code), pos: 6, title: L(P.name) });
     }
 
     function start() {
@@ -647,8 +660,7 @@
        them, and (29 Nov) one big button runs this part's own test. */
     host.innerHTML =
       '<p class="center muted" style="margin:0 0 10px">' + esc(T("howSigns")) + "</p>" +
-      '<p class="center" style="margin:0 0 14px"><button class="btn btn-green btn-lg" id="dq-all">' +
-        esc(testLabel("signs")) + "</button></p>" +
+      '<div id="dq-all"></div>' +
       '<div class="center dq-tabs" style="margin-bottom:14px">' + nav + "</div>" +
       '<div id="dq-cat"></div>';
 
@@ -695,7 +707,7 @@
       window.scrollTo(0, 0);
     }
 
-    el("#dq-all").onclick = function () { runTest("signs"); };
+    partStart("signs", 2);
     Array.prototype.forEach.call(host.querySelectorAll(".dq-tab"), function (b) {
       b.onclick = function () { paint(b.getAttribute("data-c")); };
     });
@@ -719,8 +731,7 @@
        to choose a chapter before they can start. */
     host.innerHTML =
       '<p class="center muted" style="margin:0 0 10px">' + esc(T("howRules")) + "</p>" +
-      '<p class="center" style="margin:0 0 14px"><button class="btn btn-green btn-lg" id="dq-all">' +
-        esc(testLabel("rules")) + "</button></p>" +
+      '<div id="dq-all"></div>' +
       '<div class="center dq-tabs" style="margin-bottom:14px">' +
         topics.map(function (t) {
           return '<button class="btn btn-ghost dq-tab" data-t="' + t.id + '">' +
@@ -764,7 +775,7 @@
       if (b && b.scrollIntoView) b.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    el("#dq-all").onclick = function () { runTest("rules"); };
+    partStart("rules", 7);
     Array.prototype.forEach.call(host.querySelectorAll(".dq-tab"), function (b) {
       b.onclick = function () { paint(b.getAttribute("data-t")); };
     });
@@ -1036,7 +1047,7 @@
   /* =========================================================================
      Shared: an untimed practice run over any list of questions
      ========================================================================= */
-  function practice(box, list, autoOpen, pool, focusNow) {
+  function practice(box, list, autoOpen, pool, focusNow, scene) {
     if (!box || !list || !list.length) return;
     /* pool is the whole bank this ten was drawn from. Without it "try another"
        can only reshuffle the same ten, which is what it used to do. */
@@ -1049,7 +1060,7 @@
           '<div class="quiz-meta"><span class="pill" id="dq-pc"></span>' +
           '<span class="pill" id="dq-ps"></span>' +
           '<span class="pill" id="dq-pk" style="display:none"></span>' +
-          '<button type="button" class="dqf-open" id="dq-pf">⛶ ' + esc(T("fullScreen")) + "</button></div>" +
+          '<button type="button" class="dqf-open" id="dq-pf">🚗 ' + esc(T("keepTrip")) + "</button></div>" +
           '<div class="progress"><span id="dq-pb"></span></div>' +
           '<div id="dq-part"></div>' +
           '<h3 id="dq-pq" style="margin-top:10px"></h3>' +
@@ -1192,6 +1203,7 @@
         qs = shuffle(src);
         cur = 0; gave = []; score = 0; streak = 0; best = 0;
         frame();
+        if (scene) openFocus();
       };
 
       /* No account, no social login, nothing sent anywhere. The score becomes a
@@ -1220,7 +1232,11 @@
       document.body.removeChild(ta);
     }
 
-    if (autoOpen) frame();
+    if (scene) {
+      sceneStart(box, { pos: 4, title: T("hitRoad"), text: T("qCount", size) + ". " + T("noTimer"),
+        button: T("startPrac"), go: function () { frame(); openFocus(); } });
+    }
+    else if (autoOpen) frame();
     else { frame(); window.scrollTo(0, box.getBoundingClientRect().top + window.pageYOffset - 80); }
   }
 
@@ -1235,19 +1251,16 @@
     studySigns: studySigns,
     studyRules: studyRules,
 
-    /* A short untimed warm-up, drawn from the whole bank, that starts the
-       moment the page opens. This goes at the top of the *-practice-test
-       pages: someone who searched "G1 practice test" can answer a question
-       within a second of landing, instead of reading first and clicking
-       through to the timed test. autoOpen is true so the page does NOT
-       scroll itself on load. */
+    /* A short untimed warm-up, drawn from the whole bank, at the top of the
+       *-practice-test pages. It waits behind the province's road scene; one
+       tap on Start and the trip begins. */
     quickPractice: function (sel, n) {
       var box = document.querySelector(sel);
       if (!box || !window.CQ_DRIVE_Q) return;
       var all = window.CQ_DRIVE_Q;
       box.setAttribute("data-no-i18n", "");   /* already in the right language */
       missStrip(box, true);
-      practice(box, shuffle(all).slice(0, n || 10), true, all);
+      practice(box, shuffle(all).slice(0, n || 10), true, all, false, true);
     }
   };
 })();
