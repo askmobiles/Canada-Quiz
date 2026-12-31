@@ -41,6 +41,8 @@
     seeResult:    { en: "See my result →",             fr: "Voir mon résultat →" },
     questionOf:   { en: "Question %1 of %2",           fr: "Question %1 sur %2" },
     goToQ:        { en: "Go to question %1 →",         fr: "Aller à la question %1 →" },
+    goBack:       { en: "Previous question",           fr: "Question précédente" },
+    goOn:         { en: "Next question",               fr: "Question suivante" },
     numbers:      { en: "Your questions",              fr: "Vos questions" },
     numRight:     { en: "Question %1, right",          fr: "Question %1, bonne réponse" },
     numWrong:     { en: "Question %1, wrong",          fr: "Question %1, mauvaise réponse" },
@@ -421,7 +423,11 @@
       host.querySelector("#dq-quit").onclick = quit;
       startClock();
       show();
-      focusOn(host.querySelector("section"), "dq-next", quit);
+      focusOn(host.querySelector("section"), "dq-next", quit, function (dir) {
+        var k = beside(cur, qs.length, dir, givenAt);
+        if (k < 0) { stopClock(); finish(false); return; }
+        cur = k; show();
+      });
     }
 
     function startClock() {
@@ -779,6 +785,23 @@
     ".dq-focus .dqf-foot button:hover{background:#0b2d2c}" +
     ".dq-focus .dqf-foot button[style*='none']{display:block!important;background:#e9ebee!important;" +
       "color:var(--muted)!important;pointer-events:none}" +
+    /* the two arrows: beside the question on a wide screen; on a phone the back
+       arrow sits next to the Next button, which is the forward one */
+    ".dqf-arr{display:none}" +
+    ".dq-focus .dqf-arr{display:flex;align-items:center;justify-content:center;position:fixed;z-index:4;padding:0 0 5px;" +
+      "font-family:inherit;font-weight:700;font-size:34px;line-height:1;color:#0f3b3a;background:#fff;" +
+      "border:2px solid #d5d9df;cursor:pointer;touch-action:manipulation}" +
+    ".dq-focus .dqf-arr:hover{border-color:#0f3b3a}" +
+    ".dq-focus .dqf-arr:disabled{color:#c3c8d0;border-color:#e9ebee;cursor:default}" +
+    "@media (max-width:899px){.dq-focus .dqf-fwd{display:none}" +
+      ".dq-focus .dqf-prev{left:max(16px,calc(50vw - 320px));bottom:calc(12px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:14px}" +
+      ".dq-focus .dqf-foot{padding-left:max(82px,calc(50vw - 254px))!important;padding-right:max(16px,calc(50vw - 320px))!important}" +
+      ".dq-focus .dqf-foot button{max-width:none}}" +
+    "@media (min-width:900px){.dq-focus .dqf-arr{top:50%;width:48px;height:72px;border-radius:14px}" +
+      ".dq-focus .dqf-prev{left:calc(50vw - var(--dqw,640px)/2 - 58px)}" +
+      ".dq-focus .dqf-fwd{left:calc(50vw + var(--dqw,640px)/2 + 10px)}}" +
+    "html[data-theme=dark] .dq-focus .dqf-arr{background:#232a38;border-color:#3d4658;color:#e8eaf0}" +
+    "html[data-theme=dark] .dq-focus .dqf-arr:disabled{color:#596377;border-color:#2c3444}" +
     /* bigger screens get a bigger quiz: a 640px column was lost on a 27-inch monitor */
     "@media (min-width:1100px) and (min-height:760px){.dq-focus{--dqw:860px}.dq-focus h3{font-size:27px}" +
       ".dq-focus>.dqf-head+*{margin-top:26px!important}" +
@@ -788,6 +811,7 @@
       ".dq-focus .dqf-nums.many{grid-template-columns:repeat(4,38px);gap:7px}" +
       ".dq-focus .dqf-nums button{width:auto;height:42px}.dq-focus .dqf-nums.many button{height:38px}" +
       ".dq-focus>.dqf-nums+*{margin-top:26px!important}}" +
+    "@media (min-width:1240px) and (max-width:1365px){.dq-focus{--dqw:640px}}" +
     "@media (min-width:1900px) and (min-height:1000px){.dq-focus{--dqw:1100px}.dq-focus h3{font-size:36px}" +
       ".dq-focus .quiz-meta{font-size:20px}.dq-focus .quiz-meta .pill,.dq-focus .timer{font-size:19px}" +
       ".dq-focus .dq-sign-lg svg{width:220px;height:220px}" +
@@ -806,7 +830,7 @@
     st.textContent = FCSS;
     document.head.appendChild(st);
   }
-  function focusOn(sec, nextId, onClose) {
+  function focusOn(sec, nextId, onClose, onStep) {
     if (!sec || sec.classList.contains("dq-focus")) return;
     focusStyle();
     var head = sec.querySelector(".dqf-head");
@@ -832,6 +856,7 @@
     head.querySelector(".dqf-x").onclick = function () { if (onClose) onClose(); else focusOff(); };
     var nb = sec.querySelector("#" + nextId);
     if (nb && nb.parentNode) nb.parentNode.classList.add("dqf-foot");
+    if (onStep && !sec.dqfStep) turning(sec, onStep);
     sec.classList.add("dq-focus");
     sec.setAttribute("role", "dialog");
     sec.setAttribute("aria-modal", "true");
@@ -839,6 +864,58 @@
     focused = sec;
     sec.scrollTop = 0;
     focused.dqfClose = head.querySelector(".dqf-x").onclick;
+  }
+  /* Turning the page (31 December 2026). After an answer, a tap on the right
+     half of the screen goes on and a tap on the left half goes back, the same as
+     the two arrows, the arrow keys and a swipe. Before an answer only going back
+     works, so a stray tap never skips a question. A tap never ends the test:
+     that takes the Next button or the arrow. */
+  function turning(sec, onStep) {
+    sec.dqfStep = function (dir, soft) {
+      var can = sec.dqfCan || {};
+      if (dir < 0 ? !can.back : !can.on) return;
+      if (dir > 0 && soft && (can.end || Date.now() - (can.at || 0) < 500)) return;
+      onStep(dir);
+    };
+    [[-1, "dqf-prev", "‹", "goBack"], [1, "dqf-fwd", "›", "goOn"]].forEach(function (d) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dqf-arr " + d[1];
+      b.textContent = d[2];
+      b.setAttribute("aria-label", T(d[3]));
+      b.onclick = function () { sec.dqfStep(d[0]); };
+      sec.appendChild(b);
+    });
+    sec.addEventListener("click", function (e) {
+      if (!sec.classList.contains("dq-focus")) return;
+      if (e.target.closest("button,a,input,label,audio,.dqf-head,.dqf-foot,.dqf-nums")) return;
+      if (String(window.getSelection ? window.getSelection() : "")) return;   /* selecting text */
+      sec.dqfStep(e.clientX > window.innerWidth / 2 ? 1 : -1, true);
+    });
+    var x0 = null, y0 = 0;
+    sec.addEventListener("touchstart", function (e) {
+      var t = e.touches[0];
+      x0 = (e.touches.length > 1 || t.clientX < 25 || e.target.closest(".dqf-nums")) ? null : t.clientX;
+      y0 = t.clientY;
+    }, { passive: true });
+    sec.addEventListener("touchend", function (e) {
+      if (x0 === null || !sec.classList.contains("dq-focus")) return;
+      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) sec.dqfStep(dx < 0 ? 1 : -1, true);
+    }, { passive: true });
+    arrows(sec);
+  }
+  function arrows(sec) {
+    var can = sec.dqfCan || {}, a = sec.querySelector(".dqf-prev"), b = sec.querySelector(".dqf-fwd");
+    if (a) a.disabled = !can.back;
+    if (b) b.disabled = !can.on;
+  }
+  /* where an arrow leads: the page beside this one; past the last question, the
+     next one still open. -1 = nothing left, show the result. */
+  function beside(cur, n, dir, given) {
+    if (dir < 0) return Math.max(0, cur - 1);
+    return cur < n - 1 ? cur + 1 : nextOpen(cur, n, given);
   }
   function focusOff() {
     document.documentElement.classList.remove("dq-focus-on");
@@ -876,6 +953,10 @@
     Array.prototype.forEach.call(nav.children, function (b) {
       b.onclick = function () { go(parseInt(b.getAttribute("data-k"), 10)); };
     });
+    var was = sec.dqfCan || {}, on = given(cur) >= 0;
+    sec.dqfCan = { back: cur > 0, on: on, end: on && beside(cur, n, 1, given) < 0,
+                   at: on && !(was.on && was.cur === cur) ? Date.now() : was.at, cur: cur };
+    arrows(sec);
     var now = nav.children[cur];
     if (now && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = now.offsetLeft - nav.clientWidth / 2 + 20;
   }
@@ -898,7 +979,10 @@
     try { sec.scrollBy({ top: dy, behavior: "smooth" }); } catch (e) { sec.scrollTop += dy; }
   }
   document.addEventListener("keydown", function (e) {
-    if (focused && (e.key === "Escape" || e.key === "Esc") && focused.dqfClose) focused.dqfClose();
+    if (!focused) return;
+    if ((e.key === "Escape" || e.key === "Esc") && focused.dqfClose) focused.dqfClose();
+    if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && focused.dqfStep && !e.repeat &&
+        !e.altKey && !e.ctrlKey && !e.metaKey) focused.dqfStep(e.key === "ArrowRight" ? 1 : -1, true);
   });
 
   /* =========================================================================
@@ -942,6 +1026,10 @@
       focusOn(box.querySelector("#dq-p"), "dq-pn", function () {
         focusOff();
         box.setAttribute("data-dqf-no", "1");     /* closed on purpose: stay on the page */
+      }, function (dir) {
+        var k = beside(cur, qs.length, dir, givenAt);
+        if (k < 0) { end(); return; }
+        cur = k; show();
       });
     }
 

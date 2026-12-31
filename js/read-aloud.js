@@ -13,13 +13,17 @@
 
    * It does NOT hook into any quiz's code. Twelve quizzes and six driving
      provinces are written twelve different ways; wiring each one would break
-     the next time any of them changed. Instead it watches the play area for
-     changes and reads whatever question and answers are on screen. A new quiz
+     the next time any of them changed. Instead it looks at the play area after
+     each tap and reads whatever question and answers are on screen. A new quiz
      built next year is read aloud with no work at all.
 
-   * It is off until somebody turns it on, and it stays off for everyone else.
-     A page that starts talking by itself is a page a teacher closes. The
-     choice is remembered per device.
+   * It is off until somebody turns it on, on every page. It used to remember
+     the choice, but no browser lets a page speak before the first tap, so a
+     remembered "on" showed a button that said it was reading and was silent.
+
+   * It speaks inside the tap. Pressing the button, an answer, a number or Next
+     is a tap, so the reading starts there and then. Waiting for the page to
+     change and speaking a moment later is what iPads refuse.
 
    * Turning it on is also the tap that browsers require before any speech is
      allowed, so the first question speaks immediately rather than silently
@@ -36,16 +40,14 @@
   var FR = /\/fr\//.test(location.pathname);
   function T(en, fr) { return FR ? fr : en; }
   var LANG = FR ? "fr-CA" : "en-CA";
-  var KEY = "cq_read_aloud";
 
   /* The three shapes a question takes across the site. Every quiz puts its
      answers in .options; the heading above it is the question. */
-  var OPTS = ".options";
+  var OPTS = ".options,.sz-opts";
   var HEADS = "h1,h2,h3";
-  var EXPLAIN = "#explain-box,.explain,.explain-box,#dq-exp,.dq-exp,.result-big";
+  var EXPLAIN = "#explain-box,.sz-exp.on,.pmg-why,.explain,.explain-box,#dq-exp,.dq-exp,.result-big";
 
   var on = false;
-  try { on = localStorage.getItem(KEY) === "1"; } catch (e) { }
 
   /* ------------------------------------------------------------ speaking */
   var lastSaid = "";
@@ -66,6 +68,13 @@
       if (!loose && l.indexOf(want) === 0) loose = voices[i];
     }
     return exact || loose || null;
+  }
+
+  function speakLang() {
+    for (var i = 0; i < voices.length; i++) {
+      if ((voices[i].lang || "").toLowerCase().replace("_", "-") === LANG.toLowerCase()) return LANG;
+    }
+    return FR ? "fr-FR" : "en-US";
   }
 
   function stop() {
@@ -148,7 +157,9 @@
 
   function utter(text, plain) {
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = LANG;
+    /* iPads and iPhones have no Canadian English voice, and stay silent when
+       asked for one by name. Ask only for a language the device really has. */
+    u.lang = speakLang();
     if (!plain && !voiceBroken) {
       var v = pickVoice();
       if (v) u.voice = v;
@@ -343,126 +354,122 @@
 
   function say(text) {
     if (!on || !text) return;
-    text = text.replace(/\s+/g, " ").trim();
+    text = text.replace(/[\u2190-\u2BFF\uFE0F]|[\uD83C-\uD83E][\uDC00-\uDFFF]/g, " ").replace(/\s+/g, " ").trim();
     if (!text || text === lastSaid) return;
     lastSaid = text;
-    var mine = text;
-    stop();
+    var mine = text, s = window.speechSynthesis;
     if (sayer) { sayer.cancel(); sayer = null; }
-    /* A question plus four answers is easily past the limit on its own, so the
-       quiz reader is read one bite at a time as well. The short wait is for
-       Safari, which swallows a speak() that follows a cancel() too closely. */
-    setTimeout(function () {
-      if (!on || lastSaid !== mine) return;
-      sayer = speakSeq(bites(text), function () { return on && lastSaid === mine; }, null);
-    }, APPLE ? 300 : 0);
+    if (APPLE) {
+      /* one utterance, handed over inside the tap */
+      if (s.speaking || s.pending) stop();
+      try { s.speak(utter(text, true)); s.resume(); } catch (e) { }
+      return;
+    }
+    stop();
+    sayer = speakSeq(bites(text), function () { return on && lastSaid === mine; }, null);
   }
 
   /* --------------------------------------------------------- what to read */
   function visible(el) {
     if (!el) return false;
-    if (el.closest && el.closest('[style*="display:none"]')) return false;
     return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
   }
 
   function panelOf(box) {
-    return (box.closest && (box.closest(".panel") || box.closest("section"))) || box.parentNode;
+    return (box.closest && (box.closest(".kq-play,#szQuizPlay,#szChalPlay,#szPanePractice,.pmg-q,.panel") || box.closest("section"))) || box.parentNode;
   }
 
-  function questionText(box) {
-    /* the nearest heading above the answers, inside the same panel */
-    var panel = panelOf(box);
-    if (!panel) return "";
-    var heads = panel.querySelectorAll(HEADS);
-    var best = "";
+  /* the question: the paragraph or heading nearest above the answers */
+  function questionEl(box) {
+    var p = box.previousElementSibling;
+    if (p && /^(P|H[1-6])$/.test(p.nodeName) && visible(p) && !p.classList.contains("muted")) return p;
+    var heads = panelOf(box).querySelectorAll(HEADS), best = null;
     for (var i = 0; i < heads.length; i++) {
-      if (!visible(heads[i])) continue;
-      /* only headings that come before the answers */
-      if (heads[i].compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING) {
-        var t = (heads[i].textContent || "").trim();
-        if (t) best = t;
-      }
+      if (visible(heads[i]) && (heads[i].textContent || "").trim() &&
+          (heads[i].compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING)) best = heads[i];
     }
     return best;
   }
 
-  function answersText(box) {
-    var out = [];
-    var items = box.querySelectorAll("button,.option,li,label");
+  function wholeText(box) {
+    var q = questionEl(box), out = q ? [(q.textContent || "").trim()] : [];
+    var items = box.querySelectorAll("button,.option"), n = 0;
     for (var i = 0; i < items.length; i++) {
-      if (!visible(items[i])) continue;
       var t = (items[i].textContent || "").replace(/\s+/g, " ").trim();
-      if (t && out.indexOf(t) < 0) out.push(t);
+      if (visible(items[i]) && t) out.push("ABCDEFGH".charAt(n++) + ". " + t);
     }
-    return out;
+    return out.join(". ").replace(/([?!.])\./g, "$1");
   }
 
+  function whyText(box) {
+    var e = panelOf(box).querySelector(EXPLAIN);
+    return e && visible(e) ? (e.textContent || "") : "";
+  }
+
+  /* what is on screen now: the explanation once answered, else the question */
   function readNow(box) {
-    var q = questionText(box);
-    var a = answersText(box);
-    if (!q && !a.length) return;
-    /* "Question. Answer one is … Answer two is …" reads badly out loud.
-       Numbering them is what a teacher does, and it lets a child say "three"
-       instead of repeating the whole sentence back. */
-    var parts = [];
-    if (q) parts.push(q);
-    for (var i = 0; i < a.length; i++) parts.push((i + 1) + ". " + a[i]);
-    say(parts.join(". "));
-  }
-
-  function readExplanation(panel) {
-    var e = panel.querySelector(EXPLAIN);
-    if (e && visible(e)) say(e.textContent || "");
+    if (!box) return;
+    var done = box.querySelector(".correct,.right,.wrong");
+    say((done && whyText(box)) || wholeText(box));
   }
 
   /* ----------------------------------------------------------- the button */
-  var btn = null;
-
   function label() {
-    return on ? T("🔊 Reading aloud — tap to stop", "🔊 Lecture à voix haute — touchez pour arrêter")
-              : T("🔊 Read aloud", "🔊 Lire à voix haute");
+    return on ? T("⏹ Stop reading", "⏹ Arrêter la lecture") : T("🔊 Read aloud", "🔊 Lire à voix haute");
+  }
+  function labels() {
+    var bs = document.querySelectorAll(".ra-quiz");
+    for (var i = 0; i < bs.length; i++) {
+      if (bs[i].textContent !== label()) bs[i].textContent = label();
+      bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
   }
 
-  function mount(box) {
-    var panel = panelOf(box);
-    if (!panel || panel.querySelector(".ra-btn")) return;
-    btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "ra-btn btn btn-ghost";
-    btn.setAttribute("data-no-i18n", "");
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-    btn.textContent = label();
-    btn.addEventListener("click", function () {
-      on = !on;
-      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) { }
-      btn.textContent = label();
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-      if (!on) { stop(); return; }
-      /* the tap that unlocks speech is this one, so read straight away */
-      lastSaid = "";
-      readNow(box);
-    });
-    panel.insertBefore(btn, panel.firstChild);
+  function boxNow(near) {
+    var p = near && near.closest ? near.closest("section,.panel,article") : null;
+    var all = (p || document).querySelectorAll(OPTS);
+    for (var i = 0; i < all.length; i++) if (visible(all[i])) return all[i];
+    if (!p) return null;
+    return boxNow(null);
   }
 
-  /* ------------------------------------------------------------- watching */
-  function watch(box) {
-    var panel = panelOf(box);
-    var timer = null;
-    var mo = new MutationObserver(function () {
-      if (!on) return;
-      clearTimeout(timer);
-      /* One question redraw fires many mutations. Wait for the dust, then
-         read once. Without this a child hears the first word four times. */
-      timer = setTimeout(function () {
-        if (!visible(box)) return;
-        var marked = box.querySelector(".correct,.right,.wrong,.is-correct,[aria-disabled='true']");
-        if (marked) readExplanation(panel);
-        else readNow(box);
-      }, 320);
-    });
-    mo.observe(panel, { childList: true, subtree: true, characterData: true });
+  /* one button in every quiz on screen; quizzes draw themselves again and
+     again, so this is checked after every tap */
+  function mount() {
+    var all = document.querySelectorAll(OPTS);
+    for (var i = 0; i < all.length; i++) {
+      if (!visible(all[i])) continue;
+      var panel = panelOf(all[i]);
+      if (!panel || panel.querySelector(".ra-quiz")) continue;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ra-btn ra-quiz btn btn-ghost";
+      b.setAttribute("data-no-i18n", "");
+      b.addEventListener("click", function () {
+        on = !on;
+        lastSaid = "";
+        labels();
+        if (!on) { if (sayer) { sayer.cancel(); sayer = null; } stop(); return; }
+        readNow(boxNow(this));
+      });
+      /* above the picture and the question, wherever those are */
+      var at = panel.querySelector("#dq-art,#dq-part,#bigq,#flag") || questionEl(all[i]) || all[i];
+      if (at.parentNode !== panel) at = panel.firstChild;
+      panel.insertBefore(b, at);
+    }
+    labels();
   }
+
+  /* every way on through a quiz is a tap or a key: read right there */
+  function after(e) {
+    if (e.target && e.target.closest && e.target.closest(".ra-btn")) return;
+    if (window.CQRide && document.querySelector(".cq-ride-box")) return;   /* the ride reads for itself */
+    mount();
+    if (on) readNow(boxNow(e.target));
+  }
+  document.addEventListener("click", after);
+  document.addEventListener("touchend", function (e) { setTimeout(function () { after(e); }, 0); }, { passive: true });
+  document.addEventListener("keyup", after);
 
   /* ------------------------------------------------- reading a whole story */
   /* The For Kids pages are the reason this file exists at all: a six-year-old
@@ -664,12 +671,7 @@
   function start() {
     mountDebug();
     mountStory();
-    var boxes = document.querySelectorAll(OPTS);
-    if (!boxes.length) return;
-    /* one button, on the first answer area — pages have only one at a time */
-    mount(boxes[0]);
-    for (var i = 0; i < boxes.length; i++) watch(boxes[i]);
-    if (on && visible(boxes[0])) readNow(boxes[0]);
+    mount();
   }
 
   var css = ".ra-btn{display:block;margin:0 auto 12px;font-size:14px;padding:8px 16px}" +
@@ -691,7 +693,7 @@
   /* stop talking when the page is hidden — nobody wants a phone in a bag
      reading a quiz to a pocket */
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stopStory();
+    if (document.hidden) { stopStory(); if (on) { on = false; stop(); labels(); } }
   });
   window.addEventListener("pagehide", stopStory);
 

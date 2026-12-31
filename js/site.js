@@ -113,6 +113,7 @@
     [/^Round (\d+)$/i,                   "Manche $1"],
     [/^Level (\d+)$/i,                   "Niveau $1"],
     [/^(\d+) points?$/i,                 "$1 points"],
+    [/^You scored (\d+) \/ (\d+)$/i,     "Vous avez obtenu $1 / $2"],
     [/^You scored (\d+) out of (\d+)$/i, "Vous avez obtenu $1 sur $2"],
     [/^Player (\d+)$/i,                  "Joueur $1"],
     [/^Team (\d+)$/i,                    "Équipe $1"]
@@ -148,6 +149,10 @@
     for (var i = 0; i < PATTERNS.length; i++) {
       if (PATTERNS[i][0].test(t)) return t.replace(PATTERNS[i][0], PATTERNS[i][1]);
     }
+
+    /* "You scored 25 / 27 in History: 1700s" */
+    var sc = /^You scored (\d+ \/ \d+) in (.+)$/.exec(t);
+    if (sc) return "Vous avez obtenu " + sc[1] + " : " + (lookup(sc[2], 0) || sc[2]);
 
     /* "12. City with the CN Tower" — a numbered list item */
     if (!depth) {
@@ -238,7 +243,7 @@
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
-  var FRVER = {core:"a7aa94c8",gk:"d60efd5e",cit:"f7890616",fun:"d810fd57",drive:"f15c8c47",kids:"71e99c45"};
+  var FRVER = {core:"b3ef8385",gk:"c0aada8f",cit:"f1a0ce72",fun:"2c2cfa95",drive:"03453d55",kids:"0d023591",ai:"c69ed5de",body:"a9d30681",canada:"16ce77ad",earth:"84f29657",ent:"6e46da23",money:"1c9dbdc9",science:"75634d2f",world:"18bd9f2a"};
   function loadFrench(done) {
     /* The dictionary is split into chunks by tools/split_fr.py. Every French
        page needs "core" (the header, footer and UI strings site.js injects);
@@ -254,8 +259,12 @@
     for (var i = 0; i < map.length; i++) {
       if (document.querySelector('script[src*="' + map[i][0] + '"]')) want.push(map[i][1]);
     }
+    var own = {"ai-quiz":"ai", "body-quiz":"body", "canada-quiz":"canada", "earth-quiz":"earth",
+               "entertainment-quiz":"ent", "money-quiz":"money", "science-quiz":"science",
+               "world-quiz":"world"}[location.pathname.split("/").pop().replace(/\.html$/, "")];
+    if (own) want.push(own);
     var left = want.length;
-    function one() { if (--left <= 0) { DICT = window.CQ_FR || null; done(); } }
+    function one() { if (--left <= 0) { DICT = window.CQ_FR || null; window.CQ.frReady = true; done(); } }
     for (var j = 0; j < want.length; j++) {
       var s = document.createElement("script");
       s.src = BASE + "js/i18n-fr-" + want[j] + ".js?v=" + FRVER[want[j]];
