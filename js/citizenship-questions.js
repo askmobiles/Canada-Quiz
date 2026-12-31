@@ -1,6 +1,6 @@
 /* Canada Citizenship Practice — expanded question bank
    Based on the official "Discover Canada" study guide.
-   UNOFFICIAL practice questions. Review for accuracy before launch.
+   UNOFFICIAL practice questions.
    Format: { q, options:[...], answer:index, explain, chapter }
 */
 const CITIZENSHIP_QUESTIONS = [

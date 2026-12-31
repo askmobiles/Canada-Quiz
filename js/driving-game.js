@@ -9,10 +9,7 @@
  * the curb — you choose what to do, and it tells you straight away whether you
  * were right and why.
  *
- * Search Console said the same thing three months running: every page anyone
- * clicked was something you have to DO. Nobody clicked a page that states a
- * fact, because Google states the fact itself. A drawn corner is not something
- * an answer box can finish for you.
+ * A drawn corner is not something an answer box can finish for you.
  *
  * EVERYTHING IS DRAWN HERE, IN CODE
  * ---------------------------------

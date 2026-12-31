@@ -238,7 +238,7 @@
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
-  var FRVER = {core:"c6136b0a",gk:"79d96ca8",cit:"f7890616",fun:"d810fd57",drive:"2a492141",kids:"71e99c45"};
+  var FRVER = {core:"a7aa94c8",gk:"d60efd5e",cit:"f7890616",fun:"d810fd57",drive:"f15c8c47",kids:"71e99c45"};
   function loadFrench(done) {
     /* The dictionary is split into chunks by tools/split_fr.py. Every French
        page needs "core" (the header, footer and UI strings site.js injects);
@@ -584,30 +584,24 @@
     for (var i = 0; i < metas.length; i++) {
       var c = streakChip(metas[i]);
       var t = streak > 1 ? "🔥 " + streak + " in a row" : (streak === 1 ? "🔥 1" : "⭐ 0");
-      if (c.textContent === t) continue;
+      /* compare with what was written, not with what is on the page: on a French
+         page the translator rewrites it, and the two would undo each other for ever */
+      if (c.__qzT === t) continue;
+      c.__qzT = t;
       c.textContent = t;
       c.classList.add("qz-pop");
       (function (x) { setTimeout(function () { x.classList.remove("qz-pop"); }, 260); })(c);
     }
-  }
-  function paintPct(bar) {
-    var fill = bar.firstElementChild; if (!fill) return;
-    var meta = bar.parentNode && bar.parentNode.querySelector(".quiz-meta");
-    if (!meta) return;
-    var lab = meta.querySelector(".qz-pct");
-    if (!lab) { lab = el("span", "qz-pct"); meta.appendChild(lab); }
-    var w = parseInt(fill.style.width, 10) || 0;
-    var txt = w + "%";
-    /* Only write when the value really changed. Writing textContent is itself a
-       DOM mutation, so an unconditional write here re-triggers the observer that
-       called us and spins forever. */
-    if (lab.textContent !== txt) lab.textContent = txt;
   }
   function paintSegs() {
     if (FUN) return;
     var bars = document.querySelectorAll(".progress");
     for (var i = 0; i < bars.length; i++) {
       var bar = bars[i], row = bar.nextElementSibling;
+      /* the driving quizzes show question numbers instead (js/driving-engine.js);
+         adding marks beside them would set the page's observer off for ever */
+      var pan = bar.closest && bar.closest(".panel");
+      if (pan && pan.querySelector(".dqf-nums")) continue;
       if (!row || !row.classList || !row.classList.contains("qz-segs")) {
         row = el("div", "qz-segs");
         bar.parentNode.insertBefore(row, bar.nextSibling);
@@ -615,19 +609,6 @@
       if (row.childNodes.length === marks.length) continue;
       row.innerHTML = "";
       for (var k = 0; k < marks.length; k++) row.appendChild(el("i", marks[k]));
-    }
-  }
-  function watchBars() {
-    var bars = document.querySelectorAll(".progress");
-    for (var i = 0; i < bars.length; i++) {
-      var bar = bars[i];
-      if (bar.__qz || !window.MutationObserver) { paintPct(bar); continue; }
-      bar.__qz = 1;
-      (function (b) {
-        new MutationObserver(function () { paintPct(b); }).observe(b,
-          { attributes: true, subtree: true, attributeFilter: ["style"] });
-      })(bar);
-      paintPct(bar);
     }
   }
   function confetti() {
@@ -668,7 +649,7 @@
     FUN = document.body.classList.contains("qmode-fun");
     ON = FUN || document.body.classList.contains("qmode-study");
     if (!ON) return;
-    watchBars(); paintStreak();
+    paintStreak();
     document.addEventListener("click", function (e) {
       var opt = e.target && e.target.closest && e.target.closest(".option");
       if (!opt) return;
@@ -676,7 +657,7 @@
         if (opt.classList.contains("correct")) { streak++; if (streak > best) best = streak; marks.push("ok"); }
         else if (opt.classList.contains("wrong")) { streak = 0; marks.push("no"); }
         else return;
-        paintStreak(); paintSegs(); watchBars();
+        paintStreak(); paintSegs();
       }, 30);
     }, true);
     if (window.MutationObserver) {
@@ -684,7 +665,7 @@
       new MutationObserver(function () {
         if (busy) return;
         busy = true;
-        try { watchBars(); checkResult(); } finally { busy = false; }
+        try { checkResult(); } finally { busy = false; }
       })
         .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
     }

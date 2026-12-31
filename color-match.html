@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!--cq-theme--><script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('cq-theme')}catch(e){}var dark=t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);d.setAttribute('data-theme-ok','1');window.CQ_DARK='css/dark.css?v=3b6eda84';if(dark){d.setAttribute('data-theme','dark');document.write('<link rel="stylesheet" id="cq-dark" href="css/dark.css?v=3b6eda84">')}var s=null,q=/[?&]season=([a-z]+)/.exec(location.search);if(q){s=q[1]}else{try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),y=0,m=0,n=0;p.forEach(function(x){if(x.type==='year')y=+x.value;if(x.type==='month')m=+x.value;if(x.type==='day')n=+x.value});var k=m*100+n,t=Date.UTC(y,m-1,n)/864e5,a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,r=Math.floor((a+11*h+22*l)/451),e=Date.UTC(y,Math.floor((h+l-7*r+114)/31)-1,(h+l-7*r+114)%31+1)/864e5,g=Date.UTC(y,9,1+(8-new Date(Date.UTC(y,9,1)).getUTCDay())%7+7)/864e5;s=k===1111?'remembrance':(k>=1231||k<=102)?'newyear':(k>=1218&&k<=1226)?'christmas':(t>=e-2&&t<=e+1)?'easter':(t>=g-2&&t<=g)?'thanksgiving':(k>=1020&&k<=1031)?'halloween':(k>=624&&k<=702)?'canadaday':(k>=212&&k<=214)?'valentine':k===215?'flagday':(k>=315&&k<=317)?'stpatrick':(k>=1201||k<=319)?'winter':k<=620?'spring':k<=921?'summer':'autumn';}catch(e){}}if(s&&s!=='none'){d.setAttribute('data-season',s);document.write('<link rel="stylesheet" href="css/seasons.css?v=175c1772">')}})();</script><!--/cq-theme-->
+<!--cq-theme--><script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('cq-theme')}catch(e){}var dark=t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);d.setAttribute('data-theme-ok','1');window.CQ_DARK='css/dark.css?v=e9b6531c';if(dark){d.setAttribute('data-theme','dark');document.write('<link rel="stylesheet" id="cq-dark" href="css/dark.css?v=e9b6531c">')}var s=null,q=/[?&]season=([a-z]+)/.exec(location.search);if(q){s=q[1]}else{try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),y=0,m=0,n=0;p.forEach(function(x){if(x.type==='year')y=+x.value;if(x.type==='month')m=+x.value;if(x.type==='day')n=+x.value});var k=m*100+n,t=Date.UTC(y,m-1,n)/864e5,a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,r=Math.floor((a+11*h+22*l)/451),e=Date.UTC(y,Math.floor((h+l-7*r+114)/31)-1,(h+l-7*r+114)%31+1)/864e5,g=Date.UTC(y,9,1+(8-new Date(Date.UTC(y,9,1)).getUTCDay())%7+7)/864e5;s=k===1111?'remembrance':(k>=1231||k<=102)?'newyear':(k>=1218&&k<=1226)?'christmas':(t>=e-2&&t<=e+1)?'easter':(t>=g-2&&t<=g)?'thanksgiving':(k>=1020&&k<=1031)?'halloween':(k>=624&&k<=702)?'canadaday':(k>=212&&k<=214)?'valentine':k===215?'flagday':(k>=315&&k<=317)?'stpatrick':(k>=1201||k<=319)?'winter':k<=620?'spring':k<=921?'summer':'autumn';}catch(e){}}if(s&&s!=='none'){d.setAttribute('data-season',s);document.write('<link rel="stylesheet" href="css/seasons.css?v=175c1772">')}})();</script><!--/cq-theme-->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Color Match — Mix the Colour Guessing Game | Family Games</title>
 <meta name="description" content="See a colour name and mix it yourself with sliders, a picker and a colour wheel. Get scored out of 100 on how close you got.">
@@ -86,20 +86,43 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
    white cards on it, a road sign has its own white tile, and the explanation
    turns green when the answer was right and red when it was wrong. Same look
    as the question card on the home page. */
-.panel:has(> .options),.panel:has(> #opts),.kq-play,#szQuizPlay,#szChalPlay,#szPanePractice{background:#fbf6ee;border:1px solid #eadfce}
+.panel:has(> .options),.panel:has(> #opts),.kq-play,#szQuizPlay,#szChalPlay,#szPanePractice{background:#fff;border:1px solid var(--line)}
 .kq-play,#szQuizPlay,#szChalPlay,#szPanePractice{border-radius:16px;padding:14px 16px}
-.panel:has(> .options)>.quiz-meta,.panel:has(> #opts)>.quiz-meta{background:#fff;border:1px solid #eadfce;border-radius:12px;padding:6px 10px}
-.panel:has(> .options) .progress,.panel:has(> #opts) .progress{background:#efe5d6}
-.options>.option,.options>button,#opts>button,.sz-opts>.sz-opt{background:#fff;border-color:#e7dccb}
-.options>.option:hover:not(.correct):not(.wrong):not(.disabled){border-color:#d0142c;background:#fff8f8}
-#dq-art .dq-sign,#dq-part .dq-sign{background:#fff;border:1px solid #eadfce;border-radius:16px;padding:10px;width:max-content;margin:0 auto 8px}
-.options:has(.wrong)~.explain,#opts:has(.wrong)~.explain,.sz-opts:has(.wrong)~.sz-exp{background:#fdecee;border-left-color:#e32231;color:#5b1a22}
-.options:has(.correct):not(:has(.wrong))~.explain,#opts:has(.correct):not(:has(.wrong))~.explain,.sz-opts:has(.right):not(:has(.wrong))~.sz-exp{background:#e6f7f4;border-left-color:#2a9d8f;color:#0f4d45}
-.panel:has(> .options) .ra-btn:not(.ra-story),.kq-play .ra-btn:not(.ra-story){display:block;width:auto;margin:0 0 8px auto;padding:6px 14px;font-size:13.5px;min-height:36px;box-shadow:none;background:#fff}
+.kq-play{border:0;padding:0}
+.quiz-meta .pill,.panel:has(> .options)>.center .pill{background:none;color:#4a5160;padding-left:0;padding-right:0}
+.quiz-meta .qz-pct,.panel:has(> .options)>.qz-segs{display:none!important}
+.panel:has(> .options) .progress,.panel:has(> #opts) .progress{background:#e9ebee;height:8px}
+.panel:has(> .options) .progress>span,.panel:has(> #opts) .progress>span{background:#0f3b3a}
+.options>.option,.options>button,#opts>button,.sz-opts>.sz-opt{background:#fff;border-color:#d5d9df;color:#23263a;font-family:inherit}
+.options>.option:hover:not(.correct):not(.wrong):not(.disabled),.options>button:hover:not(:disabled):not(.correct):not(.wrong),#opts>button:hover:not(:disabled):not(.correct):not(.wrong),.sz-opts>.sz-opt:hover:not(:disabled):not(.right):not(.wrong){border-color:#4a5160;background:#f4f5f7;box-shadow:none}
+.options>.option.disabled,.options>.option:disabled{color:#5f6b7a}
+.options>.option.correct,#opts>button.correct{background:#e6f7f4;border-color:#2a9d8f;color:#14695f;font-weight:800}
+.options>.option.wrong,#opts>button.wrong{background:#fdecee;border-color:#e32231;color:#a3151f}
+html[data-theme="dark"] .quiz-meta .pill{background:none}
+#dq-art .dq-sign,#dq-part .dq-sign{background:none;border:0;padding:0;width:max-content;margin:0 auto 8px}
+.options~.explain,#opts~.explain,.sz-opts~.sz-exp{background:none;border:0;border-radius:0;padding:4px 2px 0;color:#2b2d42;font-size:17px;line-height:1.55}
+.options:has(.wrong)~.explain>strong:first-child,#opts:has(.wrong)~.explain>strong:first-child{color:#c1121f}
+.options:has(.correct):not(:has(.wrong))~.explain>strong:first-child,#opts:has(.correct):not(:has(.wrong))~.explain>strong:first-child{color:#14695f}
+.panel:has(> .options) .btn:not(.btn-ghost):not(.option){background:#0f3b3a}
+.panel:has(> .options) .btn:not(.btn-ghost):not(.option):hover{background:#0b2d2c}
+.panel:has(> .options) .ra-btn:not(.ra-story),.kq-play .ra-btn:not(.ra-story){display:block;width:auto;margin:0 0 4px auto;padding:6px 10px;font-size:13.5px;min-height:36px;box-shadow:none;background:none;border-color:transparent;color:#4a5160}
+.panel:has(> .options) .ra-btn:not(.ra-story):hover{border-color:#d5d9df;background:#f4f5f7;color:#23263a}
+@media (min-width:1100px) and (min-height:760px){
+.panel:has(> .options){padding:26px 34px 30px}
+#question-text,#qtext,#dq-q,#dq-pq{font-size:26px;line-height:1.3}
+.options>.option{font-size:18px;min-height:60px}
+.options~.explain{font-size:18px}
+}
+@media (min-width:1900px) and (min-height:1000px){
+#question-text,#qtext,#dq-q,#dq-pq{font-size:30px}
+.options>.option{font-size:20px;min-height:68px;padding-left:68px}
+.options>.option::before{width:38px;height:38px;font-size:17px}
+.options~.explain{font-size:20px}
+}
 .dq-chap-h{margin-bottom:12px}
-.panel:has(> .options) div.cq-stick,.panel:has(> #opts) div.cq-stick,.kq-play div.cq-stick,#szQuizPlay div.cq-stick,#szChalPlay div.cq-stick,#szPanePractice div.cq-stick{background:#fbf6ee}</style>
-<link rel="stylesheet" href="css/style.css?v=db6101a1" media="print" onload="this.media='all';this.onload=null">
-<noscript><link rel="stylesheet" href="css/style.css?v=db6101a1"></noscript>
+.panel:has(> .options) div.cq-stick,.panel:has(> #opts) div.cq-stick,.kq-play div.cq-stick,#szQuizPlay div.cq-stick,#szChalPlay div.cq-stick,#szPanePractice div.cq-stick{background:#fff}</style>
+<link rel="stylesheet" href="css/style.css?v=3ad949a4" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="css/style.css?v=3ad949a4"></noscript>
 <style>
   .cm-wrap{max-width:640px;margin:0 auto}
   .cm-screen{display:none}
@@ -840,7 +863,7 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 })();
 </script>
   <script src="js/game-fullscreen.js?v=c2a9eafb"></script>
-  <script src="js/site.js?v=52303a1e"></script>
+  <script src="js/site.js?v=c1a42352"></script>
   <script src="js/analytics.js?v=065edc09"></script>
   <script src="js/ads.js?v=00e703ff" defer></script>
   <script src="js/pwa.js?v=cb9b3ff7" defer></script>

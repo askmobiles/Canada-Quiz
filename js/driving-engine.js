@@ -33,12 +33,18 @@
   var S = {
     startTest:    { en: "Start the practice test",     fr: "Commencer le test pratique" },
     closeQuiz:    { en: "Close",                       fr: "Fermer" },
+    fullScreen:   { en: "Full screen",                 fr: "Plein écran" },
     noLimit:      { en: "No time limit",               fr: "Aucune limite de temps" },
     practiceTimer:{ en: "Use a %1-minute practice timer", fr: "Utiliser une minuterie de pratique de %1 minutes" },
     tryAgain:     { en: "Try again",                   fr: "Réessayer" },
     next:         { en: "Next question →",             fr: "Question suivante →" },
     seeResult:    { en: "See my result →",             fr: "Voir mon résultat →" },
     questionOf:   { en: "Question %1 of %2",           fr: "Question %1 sur %2" },
+    goToQ:        { en: "Go to question %1 →",         fr: "Aller à la question %1 →" },
+    numbers:      { en: "Your questions",              fr: "Vos questions" },
+    numRight:     { en: "Question %1, right",          fr: "Question %1, bonne réponse" },
+    numWrong:     { en: "Question %1, wrong",          fr: "Question %1, mauvaise réponse" },
+    numNow:       { en: "Question %1",                 fr: "Question %1" },
     streak:       { en: "%1 streak",                   fr: "série de %1" },
     tryAnother:   { en: "Try another 10",              fr: "Essayer 10 autres" },
     challenge:    { en: "Challenge a friend",          fr: "Défier un ami" },
@@ -98,10 +104,10 @@
     qCount:       { en: "%1 questions",                fr: "%1 questions" },
     startOver:    { en: "Start over",                  fr: "Recommencer" },
     missTitle:    { en: "Your mistakes",               fr: "Vos erreurs" },
-    missMany:     { en: "%1 questions you got wrong are waiting to be put right.",
-                    fr: "%1 questions manquées attendent d'être corrigées." },
-    missOne:      { en: "1 question you got wrong is waiting to be put right.",
-                    fr: "1 question manquée attend d'être corrigée." },
+    missMany:     { en: "%1 questions to try again",
+                    fr: "%1 questions à reprendre" },
+    missOne:      { en: "1 question to try again",
+                    fr: "1 question à reprendre" },
     missGo:       { en: "Practise my mistakes",        fr: "Pratiquer mes erreurs" },
     missClear:    { en: "Clear the list",              fr: "Effacer la liste" },
     missClearAsk: { en: "Clear your saved mistakes?",  fr: "Effacer vos erreurs enregistrées ?" },
@@ -159,6 +165,16 @@
       var t = a[i]; a[i] = a[j]; a[j] = t;
     }
     return a;
+  }
+  /* Next goes to the next question that has no answer yet, so questions skipped
+     with the numbers are not forgotten. -1 = all answered. */
+  function nextOpen(cur, n, given) {
+    for (var i = 1; i < n; i++) { var k = (cur + i) % n; if (given(k) < 0) return k; }
+    return -1;
+  }
+  function nextLabel(cur, n, given) {
+    var k = nextOpen(cur, n, given);
+    return k < 0 ? T("seeResult") : (k === cur + 1 ? T("next") : T("goToQ", k + 1));
   }
   function pick(list, n) { return shuffle(list).slice(0, n); }
 
@@ -242,11 +258,13 @@
     if (go) go.style.display = c ? "" : "none";
   }
 
-  /* The strip is inserted BEFORE the mount, never inside it: mock() and the
+  /* One quiet line, not a box (30 Dec 2026). under = true puts it below the
+     mount, so nothing stands between the title and the first question.
+     It is never inside the mount: mock() and the
      study screens rewrite their own innerHTML on every screen and would wipe
      anything living in there. One element, one id, so a page that starts two
      mounts gets one strip. */
-  function missStrip(mount) {
+  function missStrip(mount, under) {
     var host = el(mount);
     if (!host || !host.parentNode) return;
     if (!missList().length) {
@@ -258,23 +276,18 @@
     if (!box) {
       box = document.createElement("section");
       box.id = "dq-miss";
-      box.className = "panel";
       box.setAttribute("data-no-i18n", "");
-      host.parentNode.insertBefore(box, host);
+      host.parentNode.insertBefore(box, under ? host.nextSibling : host);
     }
     paintStrip(box);
   }
 
   function paintStrip(box) {
     box.innerHTML =
-      '<div id="dq-miss-head">' +
-        '<h3 style="margin:0 0 4px">\uD83D\uDCD5 ' + esc(T("missTitle")) + "</h3>" +
-        '<p class="muted" id="dq-miss-n" style="margin:0 0 10px"></p>' +
-        '<p style="margin:0">' +
-          '<button class="btn" id="dq-miss-go">' + esc(T("missGo")) + "</button> " +
-          '<button class="btn btn-ghost" id="dq-miss-clr">' + esc(T("missClear")) + "</button>" +
-        "</p>" +
-        '<p class="muted" style="font-size:13px;margin:10px 0 0">' + esc(T("missNote")) + "</p>" +
+      '<div id="dq-miss-head" title="' + esc(T("missNote")) + '">' +
+        '<p id="dq-miss-n"></p>' +
+        '<button type="button" id="dq-miss-go">' + esc(T("missGo")) + "</button>" +
+        '<button type="button" id="dq-miss-clr">' + esc(T("missClear")) + "</button>" +
       "</div>" +
       '<div id="dq-miss-box"></div>';
     missCount();
@@ -319,7 +332,7 @@
     if (!host || !P) return;
     host.setAttribute("data-no-i18n", "");   /* already in the right language */
     /* only = "signs" or "rules": a test of that one part, marked with that
-       part's own pass mark (29 Nov 2026 -- "they don't know what comes where") */
+       part's own pass mark (29 Nov 2026) */
     var SECS = only ? P.sections.filter(function (s) { return s.id === only; }) : P.sections;
     var ALLQ = P.sections.reduce(function (n, s) { return n + s.ask; }, 0);
     var MINUTES = only ? Math.max(10, Math.round(P.minutes * SECS[0].ask / ALLQ)) : P.minutes;
@@ -450,16 +463,31 @@
       host.querySelector("#dq-exp").style.display = "none";
       var nb = host.querySelector("#dq-next");
       nb.style.display = "none";
-      nb.textContent = (cur === qs.length - 1) ? T("seeResult") : T("next");
+      nb.textContent = nextLabel(cur, qs.length, givenAt);
+      nums();
+      if (item.given >= 0) reveal(item.given);
       focusTop(host.querySelector("section"));
+    }
+
+    function givenAt(k) { return qs[k].given; }
+    function nums() {
+      numbers(host.querySelector("section"), qs.length, cur, givenAt,
+        function (k) { return qs[k].given === qs[k].q.c; },
+        function (k) { cur = k; show(); });
     }
 
     function answer(i) {
       if (answered) return;
+      qs[cur].given = i;
+      missMark(qs[cur].q, i === qs[cur].q.c);
+      reveal(i);
+      nums();
+      focusShow(host.querySelector("section"), host.querySelector("#dq-exp"));
+    }
+
+    function reveal(i) {
       answered = true; picked = i;
-      var item = qs[cur], q = item.q;
-      item.given = i;
-      missMark(q, i === q.c);
+      var q = qs[cur].q;
       var box = host.querySelector("#dq-opts");
       Array.prototype.forEach.call(box.children, function (b, k) {
         b.disabled = true; b.classList.add("disabled");
@@ -472,13 +500,13 @@
                       esc(qExpl(q));
       exp.style.display = "";
       host.querySelector("#dq-next").style.display = "";
-      focusShow(host.querySelector("section"), exp);
     }
 
     function next() {
       if (!answered) return;
-      if (cur === qs.length - 1) { stopClock(); finish(false); return; }
-      cur++; show();
+      var k = nextOpen(cur, qs.length, givenAt);
+      if (k < 0) { stopClock(); finish(false); return; }
+      cur = k; show();
     }
 
     function finish(ranOut) {
@@ -541,7 +569,7 @@
     }
 
     if (only) { start(); return; }
-    missStrip(host);
+    missStrip(host, true);
     screenStart();
   }
 
@@ -633,9 +661,8 @@
     /* 28 Nov 2026: a visitor could not find where practice starts -- the quiz
        sat below a chapter's closed questions with nothing at the top to say so.
        Now: a practise button at the top of each chapter that jumps straight to
-       its quiz, and (29 Nov) one big button for this part's own test -- the
-       owner: "they don't need to choose a category, they don't know what
-       comes where". */
+       its quiz, and (29 Nov) one big button for this part's own test, so nobody has
+       to choose a chapter before they can start. */
     host.innerHTML =
       '<p class="center muted" style="margin:0 0 10px">' + esc(T("howRules")) + "</p>" +
       '<p class="center" style="margin:0 0 14px"><button class="btn btn-green btn-lg" id="dq-all">' +
@@ -656,7 +683,7 @@
       /* 30 Nov 2026: the chapter's quiz comes first, right under its name, and
          the questions to study come after it. It used to sit under all sixteen
          closed questions, so a visitor had to scroll past the whole list to
-         find it ("why is the Part 2 test all the way down"). */
+         find it. */
       el("#dq-cat").innerHTML =
         '<section class="panel dq-chap-h">' +
           "<h2>" + esc(L(t)) + "</h2>" +
@@ -712,27 +739,64 @@
     "html.dq-focus-on .tv-btn,html.dq-focus-on .fs-btn{display:none!important}" +
     ".dqf-x{display:none}" +
     ".dq-focus{position:fixed!important;top:0;right:0;bottom:0;left:0;z-index:2000;margin:0!important;" +
-      "border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--bg)!important;" +
+      "border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--card)!important;" +
       "overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 16px 132px!important}" +
-    ".dq-focus>*:not(.dqf-head):not(.dqf-foot){max-width:640px;margin-left:auto!important;margin-right:auto!important}" +
+    ".dqf-open{background:none;border:1px solid #d5d9df;border-radius:999px;color:#23263a;font:700 14px/1 inherit;" +
+      "font-family:inherit;padding:9px 14px;min-height:38px;cursor:pointer}.dqf-open:hover{background:#f4f5f7}" +
+    ".dq-focus .qz-segs{display:none!important}" +
+    ".dq-focus .dqf-open,.dq-focus #dq-quit{display:none}" +
+    ".dqf-nums{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 10px;scrollbar-width:thin}" +
+    ".dqf-nums button{flex:0 0 38px;width:38px;height:38px;border-radius:10px;border:2px solid #d5d9df;background:#fff;" +
+      "color:#23263a;font-family:inherit;font-weight:800;font-size:15px;line-height:1;padding:0;cursor:pointer}" +
+    ".dqf-nums button:hover{border-color:#4a5160}" +
+    ".dqf-nums .ok{background:#e6f7f4;border-color:#2a9d8f;color:#14695f}" +
+    ".dqf-nums .no{background:#fdecee;border-color:#e32231;color:#a3151f}" +
+    ".dqf-nums .now{box-shadow:0 0 0 3px #0f3b3a}" +
+    /* on the page itself the numbers wait for the first answer, so the question sits higher */
+    ".panel:not(.dq-focus)>.dqf-nums:not(:has(.ok,.no)){display:none}" +
+    "html[data-theme=dark] .dqf-nums button,html[data-theme=dark] .dqf-open{background:#232a38;border-color:#3d4658;color:#e8eaf0}" +
+    "html[data-theme=dark] .dqf-nums .ok{background:#17403b;border-color:#2a9d8f;color:#a9eee4}" +
+    "html[data-theme=dark] .dqf-nums .no{background:#4a1c22;border-color:#e63946;color:#ffc9ce}" +
+    "html[data-theme=dark] .dqf-nums .now{box-shadow:0 0 0 3px #e8eaf0}" +
+    "html[data-theme=dark] .dqf-open:hover,html[data-theme=dark] .dq-focus .dqf-x:hover{background:#2e374a}" +
+    ".dq-focus>*:not(.dqf-head):not(.dqf-foot){max-width:var(--dqw,640px);margin-left:auto!important;margin-right:auto!important}" +
     ".dq-focus .dqf-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;" +
       "margin:0 -16px 16px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}" +
-    ".dq-focus .dqf-hin{flex:1;min-width:0;max-width:592px;margin:0 auto}" +
-    ".dq-focus .dqf-x{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;" +
-      "height:42px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);" +
-      "font:800 18px/1 inherit;cursor:pointer}" +
-    ".dq-focus .dqf-x:hover{border-color:var(--red)}" +
+    ".dq-focus .dqf-hin{flex:1;min-width:0;max-width:var(--dqw,640px);margin:0 auto}" +
+    ".dq-focus .dqf-x{display:inline-flex;align-items:center;justify-content:center;gap:8px;" +
+      "min-width:42px;height:42px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);" +
+      "font-family:inherit;font-weight:800;font-size:15px;line-height:1;cursor:pointer}" +
+    ".dq-focus .dqf-x:hover{border-color:#4a5160;background:#f4f5f7}" +
+    "@media (max-width:700px){.dq-focus .dqf-x span{display:none}.dq-focus .dqf-x{padding:0}}" +
     ".dq-focus .quiz-meta{margin:0 0 7px;gap:6px}.dq-focus .quiz-meta .pill{margin:0}" +
     ".dq-focus .progress{margin:0;height:10px}" +
     ".dq-focus h3{font-size:20px;line-height:1.35}" +
     ".dq-focus .dqf-foot{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:3;" +
       "margin:0!important;padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important;" +
       "background:var(--card)!important;box-shadow:0 -6px 18px rgba(43,45,66,.12)!important;text-align:center}" +
-    ".dq-focus .dqf-foot button{display:block;width:100%;max-width:640px;margin:0 auto;min-height:56px;" +
+    ".dq-focus .dqf-foot button{display:block;width:100%;max-width:var(--dqw,640px);margin:0 auto;min-height:56px;" +
       "font-size:18px;border-radius:14px;background:#0f3b3a;color:#fff;box-shadow:none}" +
     ".dq-focus .dqf-foot button:hover{background:#0b2d2c}" +
-    ".dq-focus .dqf-foot button[style*='none']{display:block!important;background:var(--line)!important;" +
-      "color:var(--muted)!important;pointer-events:none}";
+    ".dq-focus .dqf-foot button[style*='none']{display:block!important;background:#e9ebee!important;" +
+      "color:var(--muted)!important;pointer-events:none}" +
+    /* bigger screens get a bigger quiz: a 640px column was lost on a 27-inch monitor */
+    "@media (min-width:1100px) and (min-height:760px){.dq-focus{--dqw:860px}.dq-focus h3{font-size:27px}" +
+      ".dq-focus>.dqf-head+*{margin-top:26px!important}" +
+      ".dq-focus .option{font-size:19px;min-height:64px}.dq-focus .explain{font-size:19px}}" +
+    "@media (min-width:1240px) and (min-height:640px){.dq-focus .dqf-nums{position:fixed;left:18px;top:92px;" +
+      "display:grid;grid-template-columns:repeat(2,42px);gap:8px;overflow:visible;margin:0!important;padding:0}" +
+      ".dq-focus .dqf-nums.many{grid-template-columns:repeat(4,38px);gap:7px}" +
+      ".dq-focus .dqf-nums button{width:auto;height:42px}.dq-focus .dqf-nums.many button{height:38px}" +
+      ".dq-focus>.dqf-nums+*{margin-top:26px!important}}" +
+    "@media (min-width:1900px) and (min-height:1000px){.dq-focus{--dqw:1100px}.dq-focus h3{font-size:36px}" +
+      ".dq-focus .quiz-meta{font-size:20px}.dq-focus .quiz-meta .pill,.dq-focus .timer{font-size:19px}" +
+      ".dq-focus .dq-sign-lg svg{width:220px;height:220px}" +
+      ".dq-focus .options{gap:16px;margin:26px 0}.dq-focus .option{font-size:23px;min-height:82px;padding-left:84px}" +
+      ".dq-focus .option::before{width:46px;height:46px;font-size:20px;left:20px}" +
+      ".dq-focus .dqf-nums{left:calc(50vw - 860px);top:120px;grid-template-columns:repeat(2,58px);gap:12px}" +
+      ".dq-focus .dqf-nums.many{grid-template-columns:repeat(4,52px);gap:10px}" +
+      ".dq-focus .dqf-nums button{height:58px;font-size:20px}.dq-focus .dqf-nums.many button{height:52px}" +
+      ".dq-focus .explain{font-size:22px}.dq-focus .dqf-foot button{min-height:68px;font-size:22px}}";
 
   var focused = null;
   function focusStyle() {
@@ -753,7 +817,7 @@
       x.type = "button";
       x.className = "dqf-x";
       x.setAttribute("aria-label", T("closeQuiz"));
-      x.textContent = "✕";
+      x.innerHTML = '✕<span>' + esc(T("closeQuiz")) + "</span>";
       head.appendChild(x);
       var inner = document.createElement("div");
       inner.className = "dqf-hin";
@@ -762,6 +826,8 @@
       if (prog) inner.appendChild(prog);
       head.appendChild(inner);
       sec.insertBefore(head, sec.firstChild);
+      var nums = sec.querySelector(".dqf-nums");
+      if (nums) sec.insertBefore(nums, head.nextSibling);
     }
     head.querySelector(".dqf-x").onclick = function () { if (onClose) onClose(); else focusOff(); };
     var nb = sec.querySelector("#" + nextId);
@@ -782,6 +848,36 @@
       focused.removeAttribute("aria-modal");
     }
     focused = null;
+  }
+  /* The question numbers (30 December 2026): down the side on a computer, one row
+     under the bar on a phone, and they work like page numbers: any of them can be
+     pressed. A number turns green or red once answered, and pressing it shows
+     that question again with the answer and the reason.
+     given(k) is -1 until question k is answered. */
+  function numbers(sec, n, cur, given, right, go) {
+    var nav = sec.querySelector(".dqf-nums");
+    if (!nav) {
+      nav = document.createElement("nav");
+      nav.className = "dqf-nums";
+      nav.setAttribute("aria-label", T("numbers"));
+      var after = sec.querySelector(".dqf-head") || sec.querySelector(".progress");
+      after.parentNode.insertBefore(nav, after.nextSibling);
+    }
+    var h = "";
+    for (var k = 0; k < n; k++) {
+      var done = given(k) >= 0, ok = done && right(k);
+      h += '<button type="button" data-k="' + k + '" class="' + (done ? (ok ? "ok" : "no") : "") +
+           (k === cur ? " now" : "") + '"' + (k === cur ? ' aria-current="step"' : "") +
+           ' aria-label="' +
+           esc(T(done ? (ok ? "numRight" : "numWrong") : "numNow", k + 1)) + '">' + (k + 1) + "</button>";
+    }
+    nav.innerHTML = h;
+    nav.classList.toggle("many", n > 16);
+    Array.prototype.forEach.call(nav.children, function (b) {
+      b.onclick = function () { go(parseInt(b.getAttribute("data-k"), 10)); };
+    });
+    var now = nav.children[cur];
+    if (now && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = now.offsetLeft - nav.clientWidth / 2 + 20;
   }
   function focusTop(sec) {
     if (sec && sec.classList.contains("dq-focus")) sec.scrollTop = 0;
@@ -813,14 +909,15 @@
     /* pool is the whole bank this ten was drawn from. Without it "try another"
        can only reshuffle the same ten, which is what it used to do. */
     var size = list.length;
-    var qs = shuffle(list), cur = 0, score = 0, streak = 0, best = 0, done = false;
+    var qs = shuffle(list), cur = 0, gave = [], score = 0, streak = 0, best = 0, done = false;
 
     function frame() {
       box.innerHTML =
         '<section class="panel" id="dq-p">' +
           '<div class="quiz-meta"><span class="pill" id="dq-pc"></span>' +
           '<span class="pill" id="dq-ps"></span>' +
-          '<span class="pill" id="dq-pk" style="display:none"></span></div>' +
+          '<span class="pill" id="dq-pk" style="display:none"></span>' +
+          '<button type="button" class="dqf-open" id="dq-pf">⛶ ' + esc(T("fullScreen")) + "</button></div>" +
           '<div class="progress"><span id="dq-pb"></span></div>' +
           '<div id="dq-part"></div>' +
           '<h3 id="dq-pq" style="margin-top:10px"></h3>' +
@@ -831,9 +928,12 @@
         "</section>";
       box.querySelector("#dq-pn").onclick = function () {
         if (!done) return;
-        if (cur === qs.length - 1) { end(); return; }
-        cur++; show();
+        var k = nextOpen(cur, qs.length, givenAt);
+        if (k < 0) { end(); return; }
+        cur = k; show();
       };
+      box.querySelector("#dq-pf").onclick = openFocus;
+      focusStyle();
       show();
       if (focusNow || !autoOpen) openFocus();
     }
@@ -866,13 +966,22 @@
       k.style.display = streak > 1 ? "" : "none";
       var n = box.querySelector("#dq-pn");
       n.style.display = "none";
-      n.textContent = (cur === qs.length - 1) ? T("seeResult") : T("next");
+      n.textContent = nextLabel(cur, qs.length, givenAt);
+      nums();
+      if (gave[cur] !== undefined) reveal(gave[cur]);
       focusTop(box.querySelector("#dq-p"));
+    }
+
+    function givenAt(k) { return gave[k] === undefined ? -1 : gave[k]; }
+    function nums() {
+      numbers(box.querySelector("#dq-p"), qs.length, cur, givenAt,
+        function (k) { return gave[k] === qs[k].c; },
+        function (k) { cur = k; show(); });
     }
 
     function hit(i) {
       if (done) return;
-      done = true;
+      gave[cur] = i;
       var q = qs[cur];
       missMark(q, i === q.c);
       if (i === q.c) { score++; streak++; if (streak > best) best = streak; }
@@ -880,6 +989,17 @@
       var k = box.querySelector("#dq-pk");
       k.textContent = T("streak", streak);
       k.style.display = streak > 1 ? "" : "none";
+      box.querySelector("#dq-ps").textContent = score + " / " + qs.length;
+      reveal(i);
+      nums();
+      var sec = box.querySelector("#dq-p");
+      if (!sec.classList.contains("dq-focus") && !box.getAttribute("data-dqf-no")) openFocus();
+      focusShow(sec, box.querySelector("#dq-pe"));
+    }
+
+    function reveal(i) {
+      done = true;
+      var q = qs[cur];
       var o = box.querySelector("#dq-po");
       Array.prototype.forEach.call(o.children, function (b, k) {
         b.disabled = true; b.classList.add("disabled");
@@ -891,11 +1011,7 @@
                     ".</strong> " + (i === q.c ? "" : "<strong>" + esc(T("theAnswer", qOpts(q)[q.c])) + "</strong> ") +
                     esc(qExpl(q));
       e.style.display = "";
-      box.querySelector("#dq-ps").textContent = score + " / " + qs.length;
       box.querySelector("#dq-pn").style.display = "";
-      var sec = box.querySelector("#dq-p");
-      if (!sec.classList.contains("dq-focus") && !box.getAttribute("data-dqf-no")) openFocus();
-      focusShow(sec, e);
     }
 
     function end() {
@@ -919,7 +1035,7 @@
         var src = (pool && pool.length > size) ? shuffle(pool).slice(0, size) : list;
         list = src;
         qs = shuffle(src);
-        cur = 0; score = 0; streak = 0; best = 0;
+        cur = 0; gave = []; score = 0; streak = 0; best = 0;
         frame();
       };
 
@@ -974,7 +1090,8 @@
       var box = document.querySelector(sel);
       if (!box || !window.CQ_DRIVE_Q) return;
       var all = window.CQ_DRIVE_Q;
-      missStrip(box);
+      box.setAttribute("data-no-i18n", "");   /* already in the right language */
+      missStrip(box, true);
       practice(box, shuffle(all).slice(0, n || 10), true, all);
     }
   };

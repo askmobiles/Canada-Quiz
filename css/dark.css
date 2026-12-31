@@ -93,7 +93,8 @@ html[data-theme="dark"] .hero-ribbon .b-green{color:#7fe0a2}
 html[data-theme="dark"] .hero-ribbon .b-purple{color:#c3b5f5}
 html[data-theme="dark"] .dq-card{background:var(--card)}
 html[data-theme="dark"] .dq-card p{color:var(--muted)}
-html[data-theme="dark"] .dq-tab.on{background:var(--red-aa);color:#fff}
+html[data-theme="dark"] .dq-tabs .dq-tab{color:var(--ink)}
+html[data-theme="dark"] .dq-tabs .dq-tab.on{background:#0f3b3a;border-color:#0f3b3a;color:#fff}
 html[data-theme="dark"] details.dq-learn{background:var(--card)}
 html[data-theme="dark"] details.dq-learn summary{color:var(--ink)}
 html[data-theme="dark"] .prov-soon{background:#2e261b}
@@ -323,8 +324,8 @@ html[data-theme="dark"] .feature-plain .diary-feature-kicker{color:var(--red-dar
 html[data-theme="dark"] .feature-plain .diary-feature-title{color:var(--ink)}
 html[data-theme="dark"] .feature-plain .diary-feature-blurb{color:var(--muted)}
 html[data-theme="dark"] .feature-plain .diary-feature-go{background:#1f7a6f}
-html[data-theme="dark"] #dq-miss{border-left:5px solid #735d26;background:#322b15}
-html[data-theme="dark"] #dq-miss h3{color:var(--ink)}
+html[data-theme="dark"] #dq-miss-head button{color:#d1f2f1}
+html[data-theme="dark"] #dq-miss-clr{color:#bac1c9!important}
 html[data-theme="dark"] .blog-sec{color:var(--ink)}
 html[data-theme="dark"] .nav .sub-btn{color:#fff}
 html[data-theme="dark"] .nav .sub-btn:hover{background:rgba(255,255,255,.20)}
@@ -352,21 +353,35 @@ html[data-theme="dark"] .sz-opts>.sz-opt.right::before{background:var(--green);c
 html[data-theme="dark"] .sz-opts>.sz-opt.wrong{background:#35161a}
 html[data-theme="dark"] .sz-opts>.sz-opt.wrong::before{background:var(--red);color:#fff}
 html[data-theme="dark"] .sz-opts>.sz-opt.right::after{background:var(--green);color:#fff}
-html[data-theme="dark"] .panel:has(> .options),html[data-theme="dark"] .panel:has(> #opts),html[data-theme="dark"] .kq-play,html[data-theme="dark"] #szQuizPlay,html[data-theme="dark"] #szChalPlay,html[data-theme="dark"] #szPanePractice{background:#352916;border:1px solid #6b532e}
-html[data-theme="dark"] .panel:has(> .options)>.quiz-meta,html[data-theme="dark"] .panel:has(> #opts)>.quiz-meta{background:#1d2029;border:1px solid #6b532e}
-html[data-theme="dark"] .panel:has(> .options) .progress,html[data-theme="dark"] .panel:has(> #opts) .progress{background:#3d311f}
-html[data-theme="dark"] .options>.option,html[data-theme="dark"] .options>button,html[data-theme="dark"] #opts>button,html[data-theme="dark"] .sz-opts>.sz-opt{background:#1d2029;border-color:#695330}
-html[data-theme="dark"] .options>.option:hover:not(.correct):not(.wrong):not(.disabled){border-color:#d0142c;background:#1d2029}
-html[data-theme="dark"] #dq-art .dq-sign,html[data-theme="dark"] #dq-part .dq-sign{background:#1d2029;border:1px solid #6b532e}
-html[data-theme="dark"] .options:has(.wrong)~.explain,html[data-theme="dark"] #opts:has(.wrong)~.explain,html[data-theme="dark"] .sz-opts:has(.wrong)~.sz-exp{background:#35161a;border-left-color:#e32231;color:#edc3c8}
-html[data-theme="dark"] .options:has(.correct):not(:has(.wrong))~.explain,html[data-theme="dark"] #opts:has(.correct):not(:has(.wrong))~.explain,html[data-theme="dark"] .sz-opts:has(.right):not(:has(.wrong))~.sz-exp{background:#193833;border-left-color:#2a9d8f;color:#c8f3ed}
-html[data-theme="dark"] .panel:has(> .options) .ra-btn:not(.ra-story),html[data-theme="dark"] .kq-play .ra-btn:not(.ra-story){background:#1d2029}
-html[data-theme="dark"] .panel:has(> .options) div.cq-stick,html[data-theme="dark"] .panel:has(> #opts) div.cq-stick,html[data-theme="dark"] .kq-play div.cq-stick,html[data-theme="dark"] #szQuizPlay div.cq-stick,html[data-theme="dark"] #szChalPlay div.cq-stick,html[data-theme="dark"] #szPanePractice div.cq-stick{background:#352916}
+html[data-theme="dark"] .panel:has(> .options),html[data-theme="dark"] .panel:has(> #opts),html[data-theme="dark"] .kq-play,html[data-theme="dark"] #szQuizPlay,html[data-theme="dark"] #szChalPlay,html[data-theme="dark"] #szPanePractice{background:#1d2029}
+html[data-theme="dark"] .quiz-meta .pill,html[data-theme="dark"] .panel:has(> .options)>.center .pill{color:#c6cad2}
+html[data-theme="dark"] .panel:has(> .options) .progress,html[data-theme="dark"] .panel:has(> #opts) .progress{background:#26292e}
+html[data-theme="dark"] .panel:has(> .options) .progress>span,html[data-theme="dark"] .panel:has(> #opts) .progress>span{background:#0f3b3a}
+html[data-theme="dark"] .options>.option,html[data-theme="dark"] .options>button,html[data-theme="dark"] #opts>button,html[data-theme="dark"] .sz-opts>.sz-opt{background:#1d2029;border-color:#343846;color:#d5d7e5}
+html[data-theme="dark"] .options>.option:hover:not(.correct):not(.wrong):not(.disabled),html[data-theme="dark"] .options>button:hover:not(:disabled):not(.correct):not(.wrong),html[data-theme="dark"] #opts>button:hover:not(:disabled):not(.correct):not(.wrong),html[data-theme="dark"] .sz-opts>.sz-opt:hover:not(:disabled):not(.right):not(.wrong){border-color:#4a5160;background:#21242a}
+html[data-theme="dark"] .options>.option.disabled,html[data-theme="dark"] .options>.option:disabled{color:#bac1c9}
+html[data-theme="dark"] .options>.option.correct,html[data-theme="dark"] #opts>button.correct{background:#193833;border-color:#2a9d8f;color:#bcf1ea}
+html[data-theme="dark"] .options>.option.wrong,html[data-theme="dark"] #opts>button.wrong{background:#35161a;border-color:#e32231;color:#f1a1a7}
+html[data-theme="dark"] .options~.explain,html[data-theme="dark"] #opts~.explain,html[data-theme="dark"] .sz-opts~.sz-exp{color:#d2d4e1}
+html[data-theme="dark"] .options:has(.wrong)~.explain>strong:first-child,html[data-theme="dark"] #opts:has(.wrong)~.explain>strong:first-child{color:#f2939a}
+html[data-theme="dark"] .options:has(.correct):not(:has(.wrong))~.explain>strong:first-child,html[data-theme="dark"] #opts:has(.correct):not(:has(.wrong))~.explain>strong:first-child{color:#bcf1ea}
+html[data-theme="dark"] .panel:has(> .options) .btn:not(.btn-ghost):not(.option){background:#0f3b3a}
+html[data-theme="dark"] .panel:has(> .options) .btn:not(.btn-ghost):not(.option):hover{background:#0b2d2c}
+html[data-theme="dark"] .panel:has(> .options) .ra-btn:not(.ra-story),html[data-theme="dark"] .kq-play .ra-btn:not(.ra-story){color:#c6cad2}
+html[data-theme="dark"] .panel:has(> .options) .ra-btn:not(.ra-story):hover{border-color:#343846;background:#21242a;color:#d5d7e5}
+html[data-theme="dark"] .panel:has(> .options) div.cq-stick,html[data-theme="dark"] .panel:has(> #opts) div.cq-stick,html[data-theme="dark"] .kq-play div.cq-stick,html[data-theme="dark"] #szQuizPlay div.cq-stick,html[data-theme="dark"] #szChalPlay div.cq-stick,html[data-theme="dark"] #szPanePractice div.cq-stick{background:#1d2029}
 @media(max-width:620px){html[data-theme="dark"] .cq-pairs .cq-table td{color:var(--muted)}}
 @media (max-width:899px){html[data-theme="dark"] .nav-item{border-top:1px solid rgba(52,56,70,0.22)}}
 @media (max-width:700px),(max-height:820px){html[data-theme="dark"] div.cq-stick{background:var(--card)}}
 html[data-theme="dark"] .drv-tabs a{background:var(--card);color:var(--ink)}
 html[data-theme="dark"] .drv-tabs a[aria-current=page]{background:var(--red);color:#fff}
+html[data-theme="dark"] .drv-tabs a:hover{border-color:#4a5160}
+html[data-theme="dark"] .drv-tabs a[aria-current=page]{background:#0f3b3a;border-color:#0f3b3a}
+html[data-theme="dark"] main>.hero .pill,html[data-theme="dark"] #drive-mock .pill{color:#c6cad2}
+html[data-theme="dark"] main .howto summary{color:#d1f2f1}
+html[data-theme="dark"] main .disclaimer{color:var(--muted)}
+html[data-theme="dark"] .dq-run>p a{color:#d1f2f1}
+html[data-theme="dark"] #drive-mock .btn:not(.btn-ghost),html[data-theme="dark"] #drive-signs .btn:not(.btn-ghost),html[data-theme="dark"] #drive-rules .btn:not(.btn-ghost){background:#0f3b3a}
 html[data-theme="dark"] .th-m{background:var(--card)}
 html[data-theme="dark"] .th-m .lab{color:var(--muted)}
 html[data-theme="dark"] .th-m .lab b{color:var(--ink)}

@@ -2,16 +2,6 @@
  *
  * WHY THIS EXISTS
  * ---------------
- * Search Console, 28 days: the two pages Google showed most were
- * prime-ministers-of-canada (305 impressions) and canada-population-timeline
- * (123). Both got zero clicks. The queries behind them were "list of canadian
- * prime ministers", "the first prime minister of canada", "canada population
- * 1918", "population of canada in 1850" — every one a question Google answers
- * in its own box. Nobody needs to click.
- *
- * The one query that did produce a click was "where should i live in canada
- * quiz". Somebody wanting to DO something, not read something.
- *
  * A search engine can print a date. It cannot make the choice for you. That is
  * the whole design of this game.
  *

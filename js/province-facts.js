@@ -2,15 +2,8 @@
  *
  * WHY A QUIZ SITS ON A REFERENCE PAGE
  * -----------------------------------
- * The same reason which-came-first.js exists. Search Console measured it twice:
- * what-is-confederation earns impressions and zero clicks, prime-ministers-of-
- * canada earns impressions and zero clicks. Both state facts, and Google prints
- * facts in its own box above the result. Nobody needs to click through.
- *
- * A page of provincial facts would join them. So the facts are the top of the
- * page and this is the bottom of it: eight questions drawn from what the reader
- * just read. A search engine can print Manitoba's capital. It cannot take the
- * quiz on the reader's behalf.
+ * The facts are the top of the page and this is the bottom of it: eight
+ * questions drawn from what the reader just read.
  *
  * NO ANALYTICS CODE HERE, ON PURPOSE
  * ----------------------------------

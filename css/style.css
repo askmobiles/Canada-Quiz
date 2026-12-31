@@ -336,7 +336,8 @@ p.hero-ribbon,.hero-ribbon{display:flex;flex-wrap:wrap;justify-content:center;al
 .dq-card p{margin:8px 0 0;font-size:13.5px;line-height:1.35;color:var(--muted)}
 .dq-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .dq-tabs .btn{padding:9px 15px;font-size:14.5px}
-.dq-tab.on{background:var(--red-aa);border-color:var(--red-aa);color:#fff}
+.dq-tabs .dq-tab{color:var(--ink);border-color:var(--line)}
+.dq-tabs .dq-tab.on{background:#0f3b3a;border-color:#0f3b3a;color:#fff}
 details.dq-learn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
 details.dq-learn summary{cursor:pointer;font-weight:700;color:var(--ink)}
 details.dq-learn[open] summary{margin-bottom:8px}
@@ -1494,9 +1495,12 @@ p > a:only-child:not([class]){padding-top:5px;padding-bottom:5px}
 /* The mistakes book, above every driving test and study screen. It only
    exists when there is something in it, so it reads as a to-do rather than
    as furniture: a warm left edge, not a red warning. */
-#dq-miss{border-left:5px solid #ffb703;background:#fffdf6}
-#dq-miss h3{color:var(--ink)}
-@media(max-width:560px){#dq-miss .muted:last-child{padding-right:58px}}
+#dq-miss{margin:12px 0 18px;font-size:16px}
+#dq-miss-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px}
+#dq-miss-head p{margin:0;font-weight:700}
+#dq-miss-head button{background:none;border:0;padding:8px 2px;font:inherit;color:#0f3b3a;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#dq-miss-go{font-weight:800!important}
+#dq-miss-clr{color:#5f6b7a!important}
 /* the blog's section headings. The page is six groups now, not one run of
    sixty-three cards, so each group needs a heading that reads as a divider
    rather than as another card title. */
@@ -1582,7 +1586,7 @@ h2[id],h3[id]{scroll-margin-top:84px}
 @media (max-width:560px){.hero p:has(>.pill){display:none}.panel:has(>#drive-quick)>p.muted{display:none}}
 /* An ad box with no ad in it showed an empty dashed frame labelled "Advertisement" on 154 pages - a placeholder to a reviewer. It stays hidden until a real ad (<ins>) is placed inside (26 Nov 2026) */
 .ad-slot:not(:has(ins)){display:none!important}
-/* Phones, 29 Nov 2026 -- "easy for young kids and second-language readers":
+/* Phones, 29 Nov 2026, for young children and second-language readers:
    the first screen shows the page's choices, not a picture and a paragraph.
    Home (every screen size): the five "What are you here for?" choices come
    straight after the title; on a phone the picture moves below. Citizenship and kids: the row of labels repeats the
@@ -1674,19 +1678,42 @@ div.cq-stick{bottom:0;margin-top:8px!important;padding:8px 0;background:var(--ca
 .sz-opts>.sz-opt.right::after{right:10px;width:26px;height:26px;font-size:15px}
 }
 
-/* quiz box shades (30 Nov 2026): the quiz sits on soft cream, the answers are
-   white cards on it, a road sign has its own white tile, and the explanation
-   turns green when the answer was right and red when it was wrong. Same look
-   as the question card on the home page. */
-.panel:has(> .options),.panel:has(> #opts),.kq-play,#szQuizPlay,#szChalPlay,#szPanePractice{background:#fbf6ee;border:1px solid #eadfce}
+/* quiz look (30 Dec 2026): one white card, no boxes inside it, and colours that
+   mean one thing each. Red is only ever a wrong answer, green only ever the
+   right one. Pointing at an answer is grey, and the bar and the Next button are
+   pine green. */
+.panel:has(> .options),.panel:has(> #opts),.kq-play,#szQuizPlay,#szChalPlay,#szPanePractice{background:#fff;border:1px solid var(--line)}
 .kq-play,#szQuizPlay,#szChalPlay,#szPanePractice{border-radius:16px;padding:14px 16px}
-.panel:has(> .options)>.quiz-meta,.panel:has(> #opts)>.quiz-meta{background:#fff;border:1px solid #eadfce;border-radius:12px;padding:6px 10px}
-.panel:has(> .options) .progress,.panel:has(> #opts) .progress{background:#efe5d6}
-.options>.option,.options>button,#opts>button,.sz-opts>.sz-opt{background:#fff;border-color:#e7dccb}
-.options>.option:hover:not(.correct):not(.wrong):not(.disabled){border-color:#d0142c;background:#fff8f8}
-#dq-art .dq-sign,#dq-part .dq-sign{background:#fff;border:1px solid #eadfce;border-radius:16px;padding:10px;width:max-content;margin:0 auto 8px}
-.options:has(.wrong)~.explain,#opts:has(.wrong)~.explain,.sz-opts:has(.wrong)~.sz-exp{background:#fdecee;border-left-color:#e32231;color:#5b1a22}
-.options:has(.correct):not(:has(.wrong))~.explain,#opts:has(.correct):not(:has(.wrong))~.explain,.sz-opts:has(.right):not(:has(.wrong))~.sz-exp{background:#e6f7f4;border-left-color:#2a9d8f;color:#0f4d45}
-.panel:has(> .options) .ra-btn:not(.ra-story),.kq-play .ra-btn:not(.ra-story){display:block;width:auto;margin:0 0 8px auto;padding:6px 14px;font-size:13.5px;min-height:36px;box-shadow:none;background:#fff}
-.dq-chap-h{margin-bottom:12px}
-.panel:has(> .options) div.cq-stick,.panel:has(> #opts) div.cq-stick,.kq-play div.cq-stick,#szQuizPlay div.cq-stick,#szChalPlay div.cq-stick,#szPanePractice div.cq-stick{background:#fbf6ee}
+.kq-play{border:0;padding:0}
+.quiz-meta .pill,.panel:has(> .options)>.center .pill{background:none;color:#4a5160;padding-left:0;padding-right:0}
+.quiz-meta .qz-pct,.panel:has(> .options)>.qz-segs{display:none!important}
+.panel:has(> .options) .progress,.panel:has(> #opts) .progress{background:#e9ebee;height:8px}
+.panel:has(> .options) .progress>span,.panel:has(> #opts) .progress>span{background:#0f3b3a}
+.options>.option,.options>button,#opts>button,.sz-opts>.sz-opt{background:#fff;border-color:#d5d9df;color:#23263a;font-family:inherit}
+.options>.option:hover:not(.correct):not(.wrong):not(.disabled),.options>button:hover:not(:disabled):not(.correct):not(.wrong),#opts>button:hover:not(:disabled):not(.correct):not(.wrong),.sz-opts>.sz-opt:hover:not(:disabled):not(.right):not(.wrong){border-color:#4a5160;background:#f4f5f7;box-shadow:none}
+.options>.option.disabled,.options>.option:disabled{color:#5f6b7a}
+.options>.option.correct,#opts>button.correct{background:#e6f7f4;border-color:#2a9d8f;color:#14695f;font-weight:800}
+.options>.option.wrong,#opts>button.wrong{background:#fdecee;border-color:#e32231;color:#a3151f}
+html[data-theme="dark"] .quiz-meta .pill{background:none}
+#dq-art .dq-sign,#dq-part .dq-sign{background:none;border:0;padding:0;width:max-content;margin:0 auto 8px}
+.options~.explain,#opts~.explain,.sz-opts~.sz-exp{background:none;border:0;border-radius:0;padding:4px 2px 0;color:#2b2d42;font-size:17px;line-height:1.55}
+.options:has(.wrong)~.explain>strong:first-child,#opts:has(.wrong)~.explain>strong:first-child{color:#c1121f}
+.options:has(.correct):not(:has(.wrong))~.explain>strong:first-child,#opts:has(.correct):not(:has(.wrong))~.explain>strong:first-child{color:#14695f}
+.panel:has(> .options) .btn:not(.btn-ghost):not(.option){background:#0f3b3a}
+.panel:has(> .options) .btn:not(.btn-ghost):not(.option):hover{background:#0b2d2c}
+.panel:has(> .options) .ra-btn:not(.ra-story),.kq-play .ra-btn:not(.ra-story){display:block;width:auto;margin:0 0 4px auto;padding:6px 10px;font-size:13.5px;min-height:36px;box-shadow:none;background:none;border-color:transparent;color:#4a5160}
+.panel:has(> .options) .ra-btn:not(.ra-story):hover{border-color:#d5d9df;background:#f4f5f7;color:#23263a}
+@media (min-width:1100px) and (min-height:760px){
+.panel:has(> .options){padding:26px 34px 30px}
+#question-text,#qtext,#dq-q,#dq-pq{font-size:26px;line-height:1.3}
+.options>.option{font-size:18px;min-height:60px}
+.options~.explain{font-size:18px}
+}
+@media (min-width:1900px) and (min-height:1000px){
+#question-text,#qtext,#dq-q,#dq-pq{font-size:30px}
+.options>.option{font-size:20px;min-height:68px;padding-left:68px}
+.options>.option::before{width:38px;height:38px;font-size:17px}
+.options~.explain{font-size:20px}
+}
+.dq-chap-h{margin:18px 0 10px;background:none!important;border:0;box-shadow:none;padding:0;text-align:center}.dq-chap-h h2{margin:0 0 4px}
+.panel:has(> .options) div.cq-stick,.panel:has(> #opts) div.cq-stick,.kq-play div.cq-stick,#szQuizPlay div.cq-stick,#szChalPlay div.cq-stick,#szPanePractice div.cq-stick{background:#fff}
