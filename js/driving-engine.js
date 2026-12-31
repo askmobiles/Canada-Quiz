@@ -168,6 +168,31 @@
     }
     return a;
   }
+  /* The road trip (31 December 2026): js/ride.js plays the questions on a
+     highway from Vancouver to Halifax, the sign standing at the roadside. The
+     engine still picks the questions, keeps the mistakes book and shows the
+     result. Without js/ride.js the plain full-screen quiz below is used. */
+  function roadTrip(list, opt) {
+    if (!window.CQRide || !Element.prototype.attachShadow) return false;
+    window.CQRide.open({
+      car: true, world: window.CQRoads ? window.CQRoads(P.code) : null, title: document.title, clock: opt.clock, start: opt.start, at: opt.at,
+      questions: list.map(function (it) {
+        var q = it.q, a = qOpts(q), ids = a.map(function (_, i) { return i; });
+        var front = [q.c].concat(ids.filter(function (i) { return i !== q.c; }));
+        it.front = front;
+        return { q: qText(q), a: front.map(function (i) { return a[i]; }),
+                 order: ids.map(function (i) { return front.indexOf(i); }), e: qExpl(q),
+                 sign: q.sign ? SIGNS[q.sign] || "" : "", sub: it.sub || "" };
+      }),
+      hit: function (k, right) { missMark(list[k].q, right); if (opt.hit) opt.hit(k, right); },
+      seen: function (first) {
+        list.forEach(function (it, k) { it.given = first[k] === undefined ? -1 : it.front[first[k]]; });
+      },
+      done: opt.done, leave: opt.leave
+    });
+    return true;
+  }
+
   /* Next goes to the next question that has no answer yet, so questions skipped
      with the numbers are not forgotten. -1 = all answered. */
   function nextOpen(cur, n, given) {
@@ -366,7 +391,7 @@
       }).join(" ");
       host.innerHTML =
         '<section class="panel center">' +
-          '<div style="font-size:46px">🚗</div>' +
+          '<div id="dq-road"></div>' +
           "<h2>" + esc(L(P.name)) + " " + esc(P.licence) + " — " +
              esc(LANG === "fr" ? "test pratique" : "practice test") + "</h2>" +
           "<p>" + SECS.map(function (s) {
@@ -383,6 +408,17 @@
             esc(T("startTest")) + "</button></p>" +
         "</section>";
       host.querySelector("#dq-go").onclick = start;
+      roadPicture();
+    }
+
+    /* the province's own road across the top of the start card */
+    function roadPicture() {
+      var d = host.querySelector("#dq-road");
+      if (!d) return;
+      if (!window.CQRide) { window.addEventListener("load", roadPicture, { once: true }); return; }
+      if (d.shadowRoot || !window.CQRoads) return;
+      d.className = "dq-road";
+      window.CQRide.poster(d, { car: true, world: window.CQRoads(P.code), pos: 4, title: L(P.name) });
     }
 
     function start() {
@@ -423,6 +459,18 @@
       host.querySelector("#dq-quit").onclick = quit;
       startClock();
       show();
+      qs.forEach(function (it) {
+        it.sub = SECS.length > 1 ? L(SECS.filter(function (s) { return s.id === it.sec; })[0].name) : "";
+      });
+      if (roadTrip(qs, {
+        clock: function () { var t = host.querySelector("#dq-timer"); return t ? t.textContent : ""; },
+        done: function () { stopClock(); finish(false); },
+        leave: function () {
+          stopClock();
+          document.body.classList.remove("quiz-live");
+          screenStart();
+        }
+      })) return;
       focusOn(host.querySelector("section"), "dq-next", quit, function (dir) {
         var k = beside(cur, qs.length, dir, givenAt);
         if (k < 0) { stopClock(); finish(false); return; }
@@ -437,7 +485,7 @@
         if (!timed) { used++; paintClock(); return; }
         left--;
         paintClock();
-        if (left <= 0) { stopClock(); finish(true); }
+        if (left <= 0) { stopClock(); if (window.CQRide) window.CQRide.close(); finish(true); }
       }, 1000);
     }
     function stopClock() { if (tick) { clearInterval(tick); tick = null; } }
@@ -1023,6 +1071,25 @@
     }
 
     function openFocus() {
+      var list = qs.map(function (q, k) { return { q: q, given: gave[k] === undefined ? -1 : gave[k] }; });
+      var start = [];
+      list.forEach(function (it, k) {
+        if (it.given < 0) return;
+        start[k] = it.given === it.q.c ? 0 : 1 + [0, 1, 2, 3, 4, 5].filter(function (i) { return i !== it.q.c; }).indexOf(it.given);
+      });
+      function keep() {
+        gave = []; score = 0; streak = 0; best = 0;
+        list.forEach(function (it, k) {
+          if (it.given < 0) { streak = 0; return; }
+          gave[k] = it.given;
+          if (it.given === it.q.c) { score++; streak++; if (streak > best) best = streak; } else streak = 0;
+        });
+      }
+      if (roadTrip(list, {
+        start: start, at: cur,
+        done: function () { keep(); end(); },
+        leave: function () { keep(); box.setAttribute("data-dqf-no", "1"); show(); }
+      })) return;
       focusOn(box.querySelector("#dq-p"), "dq-pn", function () {
         focusOff();
         box.setAttribute("data-dqf-no", "1");     /* closed on purpose: stay on the page */

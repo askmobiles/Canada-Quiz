@@ -25,7 +25,7 @@
      * The runtime cache is capped, so a tablet never fills up with 250 pages
        and a 2.4 MB French dictionary it will not read again.
 */
-var VERSION = "a8b335802493";
+var VERSION = "f023433b6fa4";
 var SHELL = "cq-shell-" + VERSION;
 var RUNTIME = "cq-run-" + VERSION;
 var MAX_RUNTIME = 220;
@@ -39,7 +39,7 @@ var PRECACHE = [
   "citizenship.html",
   "driving-test.html",
   "daily.html",
-  "css/style.css?v=3ad949a4",
+  "css/style.css?v=dd57b655",
   "js/site.js?v=34155f37",
   "js/game-fullscreen.js?v=c2a9eafb",
   "js/endcard.js?v=e6598278",

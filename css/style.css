@@ -1717,3 +1717,23 @@ html[data-theme="dark"] .quiz-meta .pill{background:none}
 }
 .dq-chap-h{margin:18px 0 10px;background:none!important;border:0;box-shadow:none;padding:0;text-align:center}.dq-chap-h h2{margin:0 0 4px}
 .panel:has(> .options) div.cq-stick,.panel:has(> #opts) div.cq-stick,.kq-play div.cq-stick,#szQuizPlay div.cq-stick,#szChalPlay div.cq-stick,#szPanePractice div.cq-stick{background:#fff}
+
+/* the lesson pages (31 Dec 2026): one width for every box, the tabs in pine
+   green, and the train scene in the Quiz and Challenge tabs */
+.sz-panes{max-width:none!important}
+.sz-poster{display:block;height:min(62vh,470px);min-height:380px;border-radius:16px;overflow:hidden;background:#a9dcf5}
+.sz-has-poster>:not(.sz-poster){display:none}
+.dq-road{height:250px;border-radius:16px;overflow:hidden;background:#a9dcf5;margin:0 0 14px}
+@media (max-width:700px){.dq-road{height:190px}}
+body:has(#szTabs) main>.howto,body:has(#szTabs) main>.sz-cur{max-width:none;margin-left:0;margin-right:0}
+body:has(#szTabs) .pagedoc{max-width:none}
+#szTabs .sz-tab[aria-selected="true"]{background:#0f3b3a;border-color:#0f3b3a;color:#fff}
+#szPanePractice{padding:20px 24px 24px}
+#szPanePractice .sz-q{font-size:26px!important;line-height:1.3}
+#szPanePractice #szPracNext{background:#0f3b3a}
+#szPanePractice #szPracReset,#szPanePractice .ra-btn{border-color:transparent;background:none;color:#4a5160;box-shadow:none;padding:8px 10px;margin:0}
+@media (min-width:760px){.sz-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.sz-opts>.sz-opt{min-height:64px;font-size:18px}}
+@media (max-width:700px){#szPanePractice{padding:14px}#szPanePractice .sz-q{font-size:20px!important}}
+#szTabs{scroll-margin-top:96px}
+#szPanePractice{border:0!important}
+@media (max-height:820px){.dq-road{height:170px}}

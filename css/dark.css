@@ -370,6 +370,11 @@ html[data-theme="dark"] .panel:has(> .options) .btn:not(.btn-ghost):not(.option)
 html[data-theme="dark"] .panel:has(> .options) .ra-btn:not(.ra-story),html[data-theme="dark"] .kq-play .ra-btn:not(.ra-story){color:#c6cad2}
 html[data-theme="dark"] .panel:has(> .options) .ra-btn:not(.ra-story):hover{border-color:#343846;background:#21242a;color:#d5d7e5}
 html[data-theme="dark"] .panel:has(> .options) div.cq-stick,html[data-theme="dark"] .panel:has(> #opts) div.cq-stick,html[data-theme="dark"] .kq-play div.cq-stick,html[data-theme="dark"] #szQuizPlay div.cq-stick,html[data-theme="dark"] #szChalPlay div.cq-stick,html[data-theme="dark"] #szPanePractice div.cq-stick{background:#1d2029}
+html[data-theme="dark"] .sz-poster{background:#203e4d}
+html[data-theme="dark"] .dq-road{background:#203e4d}
+html[data-theme="dark"] #szTabs .sz-tab[aria-selected="true"]{background:#0f3b3a;border-color:#0f3b3a;color:#fff}
+html[data-theme="dark"] #szPanePractice #szPracNext{background:#0f3b3a}
+html[data-theme="dark"] #szPanePractice #szPracReset,html[data-theme="dark"] #szPanePractice .ra-btn{color:#c6cad2}
 @media(max-width:620px){html[data-theme="dark"] .cq-pairs .cq-table td{color:var(--muted)}}
 @media (max-width:899px){html[data-theme="dark"] .nav-item{border-top:1px solid rgba(52,56,70,0.22)}}
 @media (max-width:700px),(max-height:820px){html[data-theme="dark"] div.cq-stick{background:var(--card)}}
